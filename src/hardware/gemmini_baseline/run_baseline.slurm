@@ -19,6 +19,8 @@ CY=$ROOT/chipyard
 TESTS=$CY/generators/gemmini/software/gemmini-rocc-tests
 CONFIG=GemminiRocketConfig
 
+export XDG_RUNTIME_DIR=/tmp/xdg-$USER-$SLURM_JOB_ID
+mkdir -p $XDG_RUNTIME_DIR && chmod 700 $XDG_RUNTIME_DIR
 source $ROOT/miniforge3/bin/activate
 cd $CY && source env.sh
 
