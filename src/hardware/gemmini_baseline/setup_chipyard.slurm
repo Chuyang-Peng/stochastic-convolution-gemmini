@@ -1,7 +1,7 @@
 #!/bin/bash
 # One-time Chipyard + Gemmini install on Rivanna.
 # Submit from the repo root:  sbatch src/hardware/gemmini_baseline/setup_chipyard.slurm
-#SBATCH -A otahplp                 # allocation name; check with `allocations`
+#SBATCH -A hplp                 # allocation name; check with `allocations`
 #SBATCH -p standard
 #SBATCH -c 8
 #SBATCH --mem=32G

@@ -2,7 +2,7 @@
 # Build + run the conv baseline on Spike (correctness) and Verilator (cycles).
 # Reads the test program and the committed test set straight from the repo.
 # Submit from the repo root:  sbatch src/hardware/gemmini_baseline/run_baseline.slurm
-#SBATCH -A otahplp                 # allocation name; check with `allocations`
+#SBATCH -A hplp                 # allocation name; check with `allocations`
 #SBATCH -p standard
 #SBATCH -c 8
 #SBATCH --mem=32G
