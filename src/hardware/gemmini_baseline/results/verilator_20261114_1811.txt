@@ -1,0 +1,8 @@
+commit: 2a3a49f
+config: GemminiRocketConfig
+*** PASSED *** Completed after              7919956 simulation cycles
+conv_baseline: M=125 patches, K=243, N=8 filters (DIM=16)
+CPU    : 1000/1000 outputs match the NumPy reference
+Gemmini: 1000/1000 outputs match the NumPy reference
+CYCLES cpu=2478547 gemmini_cold=5475 gemmini_warm=5520
+PASS
