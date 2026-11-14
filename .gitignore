@@ -1,0 +1,4 @@
+# Rivanna job logs
+setup_*.log
+baseline_*.log
+__pycache__/
