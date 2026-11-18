@@ -1,0 +1,6 @@
+source        : birds
+A (patches)   : (125, 243), nonzero fraction 0.139
+B (filters)   : (243, 8), range [-10, 31]
+C_ref         : (125, 8) = 1000 dot products, range [-96, 102]
+weight rounding error: NRMSE 5.1115% (int ref vs. unrounded weights)
+wrote C:\Users\13467\OneDrive - University of Virginia\Class\AI_Hardware\Project\ai-hardware-2026-project-proposal-group-8-main\data\testset_birds\testset.npz and conv_baseline_data.h

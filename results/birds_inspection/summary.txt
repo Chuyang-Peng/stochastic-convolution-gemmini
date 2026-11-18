@@ -1,0 +1,22 @@
+Shared test set inspection
+==========================
+Dataset: C:\Users\13467\OneDrive - University of Virginia\Class\AI_Hardware\Project\ai-hardware-2026-project-proposal-group-8-main\data\testset_birds\testset.npz
+SHA256: 826af7f43b8dc5438c770339a82493efdb156a0552e48c6cb323bf150f8f5958
+Source: birds
+Seed: 0
+Time-channel bank indices: [2, 3, 4]
+Filter quantization scale: 46.54708865
+A: shape=(125, 243), dtype=int8
+B: shape=(243, 8), dtype=int8
+C_ref: shape=(125, 8), dtype=int32
+Input values: [-1, 0, 1]
+Input nonzero fraction: 13.863374%
+Nonzero entries per patch: min=3, max=192, mean=33.69
+Weight range: [-10, 31]
+Reference range: [-96, 102]
+Integer matrix check: PASS (1000/1000 match)
+Scalar check: PASS (patch=0, filter=0, output=9)
+Layout: flattened index = time_channel * 81 + row * 9 + column.
+Plots use stored time-channel order; no chronological labels are inferred.
+Input colors represent ternary values; filter colors represent weights.
+Scope: saved-data checks only; no Birds preprocessing, SC or Gemmini rerun.

@@ -1,0 +1,14 @@
+Birds preprocessing validation
+==============================
+Raw event count: 16,839,926
+Raw coordinates: one-based; raw polarities: 0/1; timestamps: sorted.
+Raw-event crop reconstruction: 125/125 PASS
+Independent ternary add/subtract reference: 1000/1000 PASS
+C header arrays vs NPZ arrays: PASS
+Weights identical to original synthetic test set: PASS
+Unique timestamp/center combinations: 125/125
+Input nonzero fraction: 13.863374%
+Weight quantization NRMSE vs scaled floating weights: 5.111502%
+This is quantization error, not SC approximation error.
+Original synthetic dataset unchanged: PASS
+Gemmini/SC execution and accuracy evaluation are not included.
