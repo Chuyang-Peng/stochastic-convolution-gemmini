@@ -1,0 +1,89 @@
+{
+  "dataset": "SCIMITAR Birds real event recording",
+  "upstream_repository": "https://github.com/nanocad-lab/scimitar",
+  "source_folder": "https://drive.google.com/drive/folders/1GCxLLbB9vEm0VojgnruV3o4_RomdNHJF",
+  "raw_files": {
+    "spikeTsU64.bin": {
+      "bytes": 134719408,
+      "sha256": "66dedaa6cdebc8e5bc77ded851028a2de3a1b90afcda5fc05a5da9e071156deb",
+      "url": "https://drive.google.com/file/d/17w7YnUdhuIqSrH99YJ_wqvJg0_bxqyby/view"
+    },
+    "spikeXsU16.bin": {
+      "bytes": 33679852,
+      "sha256": "9e98adf962435b92377197bf279801343f359be97b26d0fcc568f1ad9057a3be",
+      "url": "https://drive.google.com/file/d/1bZ-dFcPO7WSZV7VdOoHS0Uz1fD_W52E1/view"
+    },
+    "spikeYsU16.bin": {
+      "bytes": 33679852,
+      "sha256": "c73ca585feff79b2c0a77fe1b2d23211f920bf4dc2d3807d94a0206bfb43c15d",
+      "url": "https://drive.google.com/file/d/1jLZOyayoZ-aLMjLGFBxAvBey3M4vXBka/view"
+    },
+    "spikePolsI8.bin": {
+      "bytes": 16839926,
+      "sha256": "da241655f1911b6696afde975e8c2a80db99f5326ca8bf41041b270008ca1075",
+      "url": "https://drive.google.com/file/d/1-TWWsePwwBTWBipVxS2AWhGhyislHIlj/view"
+    }
+  },
+  "event_count": 16839926,
+  "observed_coordinate_bounds": {
+    "x": [
+      1,
+      640
+    ],
+    "y": [
+      1,
+      480
+    ]
+  },
+  "timestamp_range": [
+    1605715231687171,
+    1605715257297168
+  ],
+  "parameters": {
+    "patches": 125,
+    "seed": 0,
+    "dt_us": 2000,
+    "minimum_nonzero_entries": 3,
+    "scale_idx": 1,
+    "filters": 8,
+    "filter_time_channels": [
+      2,
+      3,
+      4
+    ]
+  },
+  "preprocessing": {
+    "coordinates": "one-based raw coordinates converted to zero-based indices",
+    "polarity": "raw 0 -> -1; raw 1 -> +1",
+    "aggregation": "sum signed events at each pixel, then clip to [-1,1]",
+    "window": "[t_end-(c+1)*2000, t_end-c*2000), c=0,1,2; newest first",
+    "sampling": "random event-index endpoint from final 90% of recording; center on a nonzero pixel in newest window; exclude image borders",
+    "filter_mapping": "three consecutive input windows paired with original filter-bank slices [2,3,4], matching existing generator",
+    "scope": "isolated sampled crops; not a full response map or tracking benchmark",
+    "upstream_difference": "upstream visualizer starts successive bins at event timestamps; this project uses fixed-width windows relative to each sampled endpoint"
+  },
+  "software": {
+    "python": "3.13.11 | packaged by Anaconda, Inc. | (main, Dec 10 2025, 21:21:58) [MSC v.1929 64 bit (AMD64)]",
+    "numpy": "2.4.2"
+  },
+  "generator_sha256": "a8d5c310edc94d9e9d0db72a9a870c413ab1d4c4b70d2448e137df94500398e7",
+  "output_sha256": {
+    "testset.npz": "826af7f43b8dc5438c770339a82493efdb156a0552e48c6cb323bf150f8f5958",
+    "conv_baseline_data.h": "34bfa987e80523f910c63ca6f181a25eb4fb323ad619a4b9aa126933f12cf897"
+  },
+  "validation": {
+    "raw_array_format": "PASS",
+    "raw_patch_reconstruction": "125/125 PASS",
+    "independent_add_subtract_reference": "1000/1000 PASS",
+    "c_header_matches_npz": "PASS",
+    "same_weights_as_baseline": "PASS",
+    "unique_sample_locations": 125,
+    "synthetic_dataset_unchanged": true,
+    "input_nonzero_fraction": 0.13863374485596708,
+    "raw_events_in_crops_min_max": [
+      3,
+      297
+    ],
+    "weight_quantization_nrmse_vs_scaled_float": 0.051115017048427094
+  }
+}
