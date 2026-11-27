@@ -2,6 +2,8 @@
 # Build + run the conv baseline on Spike (correctness) and Verilator (cycles).
 # Reads the test program and the committed test set straight from the repo.
 # Submit from the repo root:  sbatch src/hardware/gemmini_baseline/run_baseline.slurm
+# Real Birds data:            sbatch --export=ALL,TESTSET=testset_birds src/hardware/gemmini_baseline/run_baseline.slurm
+# TESTSET picks the folder under data/ whose conv_baseline_data.h is used (default: testset).
 #SBATCH -A hplp                 # allocation name; check with `allocations`
 #SBATCH -p standard
 #SBATCH -c 8
@@ -14,6 +16,10 @@ set -eo pipefail
 ROOT=/scratch/$USER
 REPO=$SLURM_SUBMIT_DIR                     # submit this job from the repo root
 SRC=$REPO/src/hardware/gemmini_baseline
+TESTSET=${TESTSET:-testset}                # testset (synthetic) or testset_birds
+DATA=$REPO/data/$TESTSET/conv_baseline_data.h
+[ -f $DATA ] || { echo "missing $DATA"; exit 1; }
+echo "test set: $TESTSET ($DATA)"
 RESULTS=$SRC/results
 CY=$ROOT/chipyard
 TESTS=$CY/generators/gemmini/software/gemmini-rocc-tests
@@ -25,7 +31,7 @@ source $ROOT/miniforge3/bin/activate
 cd $CY && source env.sh
 
 # 1) copy our test into gemmini-rocc-tests and register it (only the first time)
-cp $SRC/conv_baseline.c $REPO/data/testset/conv_baseline_data.h $TESTS/bareMetalC/
+cp $SRC/conv_baseline.c $DATA $TESTS/bareMetalC/
 grep -q "conv_baseline" $TESTS/bareMetalC/Makefile || \
   sed -i 's/^tests = \\$/tests = \\\n\tconv_baseline \\/' $TESTS/bareMetalC/Makefile
 cd $TESTS && ./build.sh
@@ -43,9 +49,10 @@ make CONFIG=$CONFIG run-binary BINARY=$BIN || echo "run-binary returned nonzero"
 
 # 4) save the result into the repo (commit it afterwards)
 mkdir -p $RESULTS
-OUT=$RESULTS/verilator_$(date +%Y%m%d_%H%M).txt
+OUT=$RESULTS/verilator_${TESTSET}_$(date +%Y%m%d_%H%M).txt
 { echo "commit: $(git -C $REPO rev-parse --short HEAD)"
   echo "config: $CONFIG"
+  echo "testset: $TESTSET"
   grep -rh "conv_baseline:\|outputs match\|CYCLES\|PASS\|FAIL" \
        output/chipyard.harness.TestHarness.$CONFIG/ || true
 } | tee $OUT
