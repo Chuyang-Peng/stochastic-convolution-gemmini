@@ -1,4 +1,8 @@
 # Rivanna job logs
 setup_*.log
 baseline_*.log
+sc_*.log
 __pycache__/
+
+# SC kernel: generated RTL test vectors and simulation binary
+data/sc_vectors/
