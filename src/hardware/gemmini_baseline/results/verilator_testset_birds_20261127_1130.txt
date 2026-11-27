@@ -1,0 +1,9 @@
+commit: 7468686
+config: GemminiRocketConfig
+testset: testset_birds
+*** PASSED *** Completed after              7946286 simulation cycles
+conv_baseline: M=125 patches, K=243, N=8 filters (DIM=16)
+CPU    : 1000/1000 outputs match the NumPy reference
+Gemmini: 1000/1000 outputs match the NumPy reference
+CYCLES cpu=2491860 gemmini_cold=5449 gemmini_warm=5520
+PASS
