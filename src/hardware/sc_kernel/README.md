@@ -1,4 +1,4 @@
-# SC kernel RTL (Group 8)
+# SC kernel RTL + fixed-point comparison kernel (Group 8)
 
 Stochastic-computing version of the Gabor dot products that the Gemmini
 baseline runs: the same 125 patches x 8 filters (K = 243) and the same
@@ -10,7 +10,10 @@ src/hardware/sc_kernel/
   rtl/sc_lfsr.v                    N-bit LFSR, zero state inserted (period exactly 2^N)
   rtl/sc_dot.v                     K lanes for one filter: SNG comparator, ternary gate, +/- popcount
   rtl/sc_conv.v                    top: NF filters in parallel, one shared LFSR, up/down accumulators
-  tb/tb_sc_conv.v                  runs every patch for every (L, seed), checks against the model
+  rtl/tern_conv.v                  fixed-point ternary add/subtract kernel, same interface (comparison)
+  tb/tb_sc_conv.v                  runs every patch for every (L, seed), checks against the model;
+                                   with -DTERN, checks tern_conv against the exact reference
+  run_sc.slurm                     Rivanna job: both test sets, both kernels
 data/sc_vectors/                   generated test vectors (not committed)
 results/sc/sc_sweep.csv            generated error sweep
 ```
@@ -44,6 +47,17 @@ vvp -n sim
 ```
 
 Expected: one `1000/1000 match model` line per config, then `PASS`.
+
+```bash
+# 3. fixed-point ternary kernel (same directory, a few seconds)
+iverilog -g2012 -DTERN -I . -o tsim ../../src/hardware/sc_kernel/tb/tb_sc_conv.v ../../src/hardware/sc_kernel/rtl/*.v
+vvp -n tsim
+```
+
+Expected: `tern_conv : 1000/1000 match integer reference`, then `PASS`.
+
+On Rivanna, from the repo root: `sbatch src/hardware/sc_kernel/run_sc.slurm`
+(both test sets, both kernels; results in `results/sc/<testset>/`).
 The RTL vectors are written for the first `--lfsr-n` value (default 5).
 To test another width, run e.g. `--lfsr-n 7`.
 
@@ -57,3 +71,12 @@ To test another width, run e.g. `--lfsr-n 7`.
 | `NF`, `K` | sc_conv | filters in parallel, lanes per filter |
 
 Latency: L + 1 cycles per patch, with all NF filters done in parallel.
+
+## Fixed-point comparison kernel (`tern_conv`)
+
+Inputs are only -1, 0 or +1, so a fair fixed-point design needs no multiplier:
+each lane passes +|w|, -|w| or 0 into an adder tree, and the result is exact
+in one compute cycle. It uses the same ports and the same sign-magnitude
+weight storage as `sc_conv`, so the two can be synthesized side by side at the
+same K and NF. Its adder tree is combinational between two registers; when
+synthesizing at a target clock, report the achieved frequency of both kernels.

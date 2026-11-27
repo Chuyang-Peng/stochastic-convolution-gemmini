@@ -121,6 +121,9 @@ def write_vectors(out_dir, A, B, C, lfsr_n, configs):
             est, _ = sc_matmul(A, B, l_log, lfsr_n, seed)
             for v in est.reshape(-1):
                 f.write(f"{int(v) & 0xFFFFFFFF:08x}\n")
+    with open(os.path.join(out_dir, "ref.hex"), "w") as f:     # exact C_ref, [m][f]
+        for v in C.reshape(-1):
+            f.write(f"{int(v) & 0xFFFFFFFF:08x}\n")
     with open(os.path.join(out_dir, "params.vh"), "w") as f:
         f.write(f"`define TB_M {M}\n`define TB_K {K}\n`define TB_N {N}\n"
                 f"`define TB_LFSR_N {lfsr_n}\n`define TB_NCFG {len(configs)}\n")
