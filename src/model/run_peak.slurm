@@ -29,7 +29,7 @@ mkdir -p $RAW
 while read NAME ID BYTES; do
   if [ "$(stat -c %s $RAW/$NAME 2>/dev/null)" != "$BYTES" ]; then
     echo "downloading $NAME"
-    gdown --fuzzy "https://drive.google.com/file/d/$ID/view" -O $RAW/$NAME
+    gdown "$ID" -O $RAW/$NAME            # bare Drive file id (newer gdown has no --fuzzy)
   fi
   [ "$(stat -c %s $RAW/$NAME)" = "$BYTES" ] || { echo "$NAME: wrong size"; exit 1; }
 done <<'EOF'
