@@ -1,0 +1,22 @@
+L= 16 seed= 1 : 1000/1000 match model, 2250 cycles for 125 patches
+L= 16 seed= 7 : 1000/1000 match model, 2250 cycles for 125 patches
+L= 16 seed=13 : 1000/1000 match model, 2250 cycles for 125 patches
+L= 16 seed=19 : 1000/1000 match model, 2250 cycles for 125 patches
+L= 16 seed=26 : 1000/1000 match model, 2250 cycles for 125 patches
+L= 32 seed= 1 : 1000/1000 match model, 4250 cycles for 125 patches
+L= 32 seed= 7 : 1000/1000 match model, 4250 cycles for 125 patches
+L= 32 seed=13 : 1000/1000 match model, 4250 cycles for 125 patches
+L= 32 seed=19 : 1000/1000 match model, 4250 cycles for 125 patches
+L= 32 seed=26 : 1000/1000 match model, 4250 cycles for 125 patches
+L= 64 seed= 1 : 1000/1000 match model, 8250 cycles for 125 patches
+L= 64 seed= 7 : 1000/1000 match model, 8250 cycles for 125 patches
+L= 64 seed=13 : 1000/1000 match model, 8250 cycles for 125 patches
+L= 64 seed=19 : 1000/1000 match model, 8250 cycles for 125 patches
+L= 64 seed=26 : 1000/1000 match model, 8250 cycles for 125 patches
+L=128 seed= 1 : 1000/1000 match model, 16250 cycles for 125 patches
+L=128 seed= 7 : 1000/1000 match model, 16250 cycles for 125 patches
+L=128 seed=13 : 1000/1000 match model, 16250 cycles for 125 patches
+L=128 seed=19 : 1000/1000 match model, 16250 cycles for 125 patches
+L=128 seed=26 : 1000/1000 match model, 16250 cycles for 125 patches
+PASS
+/sfs/weka/scratch/kqt9yt/ai-hardware-2026-project-proposal-group-8/src/hardware/sc_kernel/tb/tb_sc_conv.v:108: $finish called at 1550026000 (1ps)

@@ -1,0 +1,3 @@
+tern_conv : 1000/1000 match integer reference, 375 cycles for 125 patches
+PASS
+/sfs/weka/scratch/kqt9yt/ai-hardware-2026-project-proposal-group-8/src/hardware/sc_kernel/tb/tb_sc_conv.v:108: $finish called at 3776000 (1ps)
