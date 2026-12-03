@@ -1,0 +1,43 @@
+ 
+****************************************
+Report : area
+Design : tern_conv
+Version: Y-2026.03-SP2
+Date   : Thu Dec  3 10:23:37 2026
+****************************************
+
+Library(s) Used:
+
+    sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c (File: <PDK>)
+
+Number of ports:                        12419
+Number of nets:                         76811
+Number of cells:                        53162
+Number of combinational cells:          53048
+Number of sequential cells:               114
+Number of macros/black boxes:               0
+Number of buf/inv:                       9489
+Number of references:                      45
+
+Combinational area:              17845.422453
+Buf/Inv area:                      952.245520
+Noncombinational area:              82.591486
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                 17928.013939
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area            Local cell area
+                                  -------------------  ----------------------------- 
+Hierarchical cell                 Absolute    Percent  Combi-      Noncombi-  Black-
+                                  Total       Total    national    national   boxes   Design
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+tern_conv                         17928.0139    100.0  17845.4225    82.5915  0.0000  tern_conv
+--------------------------------  ----------  -------  ----------  ---------  ------  ---------
+Total                                                  17845.4225    82.5915  0.0000
+
+1

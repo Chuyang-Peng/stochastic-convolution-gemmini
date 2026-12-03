@@ -1,0 +1,61 @@
+Information: Propagating switching activity (low effort zero delay simulation). (PWR-6)
+Warning: Design has unannotated primary inputs. (PWR-414)
+Warning: Design has unannotated sequential cell outputs. (PWR-415)
+ 
+****************************************
+Report : power
+        -analysis_effort low
+Design : tern_conv
+Version: Y-2026.03-SP2
+Date   : Thu Dec  3 10:06:56 2026
+****************************************
+
+
+Library(s) Used:
+
+    sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c (File: <PDK>)
+
+
+Operating Conditions: sspg_sigcmax_max_0p72v_125c   Library: sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+Wire Load Model Mode: top
+
+Design        Wire Load Model            Library
+------------------------------------------------
+tern_conv              Zero              sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+
+Global Operating Voltage = 0.72 
+Power-specific unit information :
+    Voltage Units = 1V
+    Capacitance Units = 1.000000pf
+    Time Units = 1ns
+    Dynamic Power Units = 1mW    (derived from V,C,T units)
+    Leakage Power Units = 1uW
+
+
+Attributes
+----------
+i - Including register clock pin internal power
+
+
+  Cell Internal Power  =  10.1839 mW   (51%)
+  Net Switching Power  =   9.6260 mW   (49%)
+                         ---------
+Total Dynamic Power    =  19.8099 mW  (100%)
+
+Cell Leakage Power     =   2.4184 mW
+
+
+                 Internal         Switching           Leakage            Total
+Power Group      Power            Power               Power              Power   (   %    )  Attrs
+--------------------------------------------------------------------------------------------------
+io_pad             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+memory             0.0000            0.0000            0.0000            0.0000  (   0.00%)
+black_box          0.0000            0.0000            0.0000            0.0000  (   0.00%)
+clock_network      0.1533            0.0000            0.0000            0.1533  (   0.69%)  i
+register       3.7165e-02            0.1072           24.9945            0.1693  (   0.76%)
+sequential         0.0000            0.0000            0.0000            0.0000  (   0.00%)
+combinational      9.9930            9.5188        2.3934e+03           21.9068  (  98.55%)
+--------------------------------------------------------------------------------------------------
+Total             10.1835 mW         9.6259 mW     2.4184e+03 uW        22.2295 mW
+1

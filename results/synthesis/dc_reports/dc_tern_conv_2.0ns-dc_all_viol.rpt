@@ -1,0 +1,19 @@
+ 
+****************************************
+Report : constraint
+        -all_violators
+Design : tern_conv
+Version: Y-2026.03-SP2
+Date   : Thu Dec  3 10:23:46 2026
+****************************************
+
+
+   min_delay/hold ('clk' group)
+
+                             Required        Actual
+   Endpoint                 Path Delay     Path Delay        Slack
+   -----------------------------------------------------------------
+   busy_reg/D                   0.02           0.02 r         0.00  (VIOLATED: increase significant digits)
+
+
+1

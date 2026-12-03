@@ -1,0 +1,51 @@
+ 
+****************************************
+Report : area
+Design : sc_conv
+Version: Y-2026.03-SP2
+Date   : Thu Dec  3 10:17:19 2026
+****************************************
+
+Library(s) Used:
+
+    sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c (File: <PDK>)
+
+Number of ports:                        28083
+Number of nets:                         57785
+Number of cells:                        26144
+Number of combinational cells:          25990
+Number of sequential cells:               146
+Number of macros/black boxes:               0
+Number of buf/inv:                       3391
+Number of references:                      64
+
+Combinational area:               8593.095090
+Buf/Inv area:                      378.072573
+Noncombinational area:             100.590332
+Macro/Black Box area:                0.000000
+Net Interconnect area:      undefined  (Wire load has zero net area)
+
+Total cell area:                  8693.685422
+Total area:                 undefined
+
+Hierarchical area distribution
+------------------------------
+
+                                  Global cell area          Local cell area
+                                  ------------------  ---------------------------- 
+Hierarchical cell                 Absolute   Percent  Combi-     Noncombi-  Black-
+                                  Total      Total    national   national   boxes   Design
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------------
+sc_conv                           8693.6854    100.0   318.8506   100.5903  0.0000  sc_conv
+filt[0].u_dot                     1033.8693     11.9  1033.8693     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_7
+filt[1].u_dot                     1033.2887     11.9  1033.2887     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_6
+filt[2].u_dot                     1032.7565     11.9  1032.7565     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_5
+filt[3].u_dot                     1038.3206     11.9  1038.3206     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_4
+filt[4].u_dot                     1033.0468     11.9  1033.0468     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3
+filt[5].u_dot                     1033.0468     11.9  1033.0468     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_2
+filt[6].u_dot                     1033.6274     11.9  1033.6274     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_1
+filt[7].u_dot                     1036.2885     11.9  1036.2885     0.0000  0.0000  sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_0
+--------------------------------  ---------  -------  ---------  ---------  ------  ----------------------------------
+Total                                                 8593.0951   100.5903  0.0000
+
+1

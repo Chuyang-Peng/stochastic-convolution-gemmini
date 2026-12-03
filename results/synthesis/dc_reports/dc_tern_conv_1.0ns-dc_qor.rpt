@@ -1,0 +1,83 @@
+ 
+****************************************
+Report : qor
+Design : tern_conv
+Version: Y-2026.03-SP2
+Date   : Thu Dec  3 10:06:57 2026
+****************************************
+
+
+  Timing Path Group 'clk'
+  -----------------------------------
+  Levels of Logic:              31.00
+  Critical Path Length:          0.89
+  Critical Path Slack:           0.00
+  Critical Path Clk Period:      1.00
+  Total Negative Slack:          0.00
+  No. of Violating Paths:        0.00
+  Worst Hold Violation:         -0.00
+  Total Hold Violation:         -0.00
+  No. of Hold Violations:        1.00
+  -----------------------------------
+
+
+  Cell Count
+  -----------------------------------
+  Hierarchical Cell Count:          0
+  Hierarchical Port Count:          0
+  Leaf Cell Count:              53219
+  Buf/Inv Cell Count:            9535
+  Buf Cell Count:                  38
+  Inv Cell Count:                9497
+  CT Buf/Inv Cell Count:            0
+  Combinational Cell Count:     53105
+  Sequential Cell Count:          114
+  Macro Count:                      0
+  -----------------------------------
+
+
+  Area
+  -----------------------------------
+  Combinational Area:    17837.777775
+  Noncombinational Area:    82.494718
+  Buf/Inv Area:            939.375369
+  Total Buffer Area:            11.32
+  Total Inverter Area:         928.05
+  Macro/Black Box Area:      0.000000
+  Net Area:                  0.000000
+  -----------------------------------
+  Cell Area:             17920.272493
+  Design Area:           17920.272493
+
+
+  Design Rules
+  -----------------------------------
+  Total Number of Nets:         76864
+  Nets With Violations:             0
+  Max Trans Violations:             0
+  Max Cap Violations:               0
+  -----------------------------------
+
+
+  Hostname: mss1-s.ece.Virginia.EDU
+
+  Compile CPU Statistics
+  -----------------------------------------
+  Resource Sharing:                    0.00
+  Logic Optimization:                  0.00
+  Mapping Optimization:                0.00
+  -----------------------------------------
+  Overall Compile Time:               39.68
+  Overall Compile Wall Clock Time:    10.60
+
+  --------------------------------------------------------------------
+
+  Design  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 0
+
+
+  Design (Hold)  WNS: 0.00  TNS: 0.00  Number of Violating Paths: 1
+
+  --------------------------------------------------------------------
+
+
+1

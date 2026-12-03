@@ -1,0 +1,924 @@
+Information: Updating design information... (UID-85)
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 10
+Design : sc_conv
+Version: Y-2026.03-SP2
+Date   : Thu Dec  3 10:17:18 2026
+****************************************
+
+Operating Conditions: sspg_sigcmax_max_0p72v_125c   Library: sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+Wire Load Model Mode: top
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[4].acc_reg[15]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[4].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     0.0578 r
+  filt[4].u_dot/U5/Y (INV_X1P5R_A9PP84TSL_C14)          0.0606     0.1184 f
+  filt[4].u_dot/U4/Y (BUF_X3N_A9PP84TSL_C14)            0.0691     0.1875 f
+  filt[4].u_dot/U15/Y (DLY2_X2N_A9PP84TSL_C14)          0.0765     0.2641 f
+  filt[4].u_dot/U14/Y (DLY2_X2N_A9PP84TSL_C14)          0.0809     0.3450 f
+  filt[4].u_dot/U2162/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0243     0.3693 f
+  filt[4].u_dot/U2163/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0223     0.3916 r
+  filt[4].u_dot/U2165/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0175     0.4091 f
+  filt[4].u_dot/U2166/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0170     0.4261 r
+  filt[4].u_dot/U2167/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0128     0.4389 f
+  filt[4].u_dot/U2168/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4515 r
+  filt[4].u_dot/U2169/Y (NOR2XB_X0P5N_A9PP84TSL_C14)    0.0193     0.4708 f
+  filt[4].u_dot/U2474/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0392     0.5100 f
+  filt[4].u_dot/U2738/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0468     0.5568 r
+  filt[4].u_dot/U2479/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.5709 f
+  filt[4].u_dot/intadd_257/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0363     0.6071 f
+  filt[4].u_dot/intadd_257/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.6527 r
+  filt[4].u_dot/U1741/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6659 f
+  filt[4].u_dot/intadd_256/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.7183 r
+  filt[4].u_dot/intadd_253/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.7480 r
+  filt[4].u_dot/U1542/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7620 f
+  filt[4].u_dot/intadd_221/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.8083 r
+  filt[4].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.8224 f
+  filt[4].u_dot/intadd_219/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.8586 f
+  filt[4].u_dot/intadd_219/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8875 f
+  filt[4].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.9001 r
+  filt[4].u_dot/intadd_220/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.9430 f
+  filt[4].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.9557 r
+  filt[4].u_dot/intadd_215/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     1.0055 f
+  filt[4].u_dot/intadd_213/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     1.0426 f
+  filt[4].u_dot/intadd_213/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0714 f
+  filt[4].u_dot/U30/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0841 r
+  filt[4].u_dot/intadd_212/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.1270 f
+  filt[4].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     1.1270 f
+  U1608/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.1395 r
+  U1610/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.1580 f
+  U1749/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1695 r
+  U1750/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1800 f
+  U1751/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.2024 r
+  U1752/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.2249 f
+  U1753/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.2520 r
+  U1754/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0213     1.2733 f
+  U1756/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0254     1.2987 r
+  U1757/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0112     1.3099 f
+  U1758/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0193     1.3292 r
+  filt[4].acc_reg[15]/D (DFFQA_X4N_A9PP84TSL_C14)       0.0000     1.3292 r
+  data arrival time                                                1.3292
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[4].acc_reg[15]/CK (DFFQA_X4N_A9PP84TSL_C14)      0.0000     1.9500 r
+  library setup time                                   -0.0174     1.9326
+  data required time                                               1.9326
+  --------------------------------------------------------------------------
+  data required time                                               1.9326
+  data arrival time                                               -1.3292
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6034
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[4].acc_reg[14]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[4].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     0.0578 r
+  filt[4].u_dot/U5/Y (INV_X1P5R_A9PP84TSL_C14)          0.0606     0.1184 f
+  filt[4].u_dot/U4/Y (BUF_X3N_A9PP84TSL_C14)            0.0691     0.1875 f
+  filt[4].u_dot/U15/Y (DLY2_X2N_A9PP84TSL_C14)          0.0765     0.2641 f
+  filt[4].u_dot/U14/Y (DLY2_X2N_A9PP84TSL_C14)          0.0809     0.3450 f
+  filt[4].u_dot/U2162/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0243     0.3693 f
+  filt[4].u_dot/U2163/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0223     0.3916 r
+  filt[4].u_dot/U2165/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0175     0.4091 f
+  filt[4].u_dot/U2166/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0170     0.4261 r
+  filt[4].u_dot/U2167/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0128     0.4389 f
+  filt[4].u_dot/U2168/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4515 r
+  filt[4].u_dot/U2169/Y (NOR2XB_X0P5N_A9PP84TSL_C14)    0.0193     0.4708 f
+  filt[4].u_dot/U2474/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0392     0.5100 f
+  filt[4].u_dot/U2738/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0468     0.5568 r
+  filt[4].u_dot/U2479/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.5709 f
+  filt[4].u_dot/intadd_257/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0363     0.6071 f
+  filt[4].u_dot/intadd_257/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.6527 r
+  filt[4].u_dot/U1741/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6659 f
+  filt[4].u_dot/intadd_256/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.7183 r
+  filt[4].u_dot/intadd_253/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.7480 r
+  filt[4].u_dot/U1542/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7620 f
+  filt[4].u_dot/intadd_221/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.8083 r
+  filt[4].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.8224 f
+  filt[4].u_dot/intadd_219/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.8586 f
+  filt[4].u_dot/intadd_219/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8875 f
+  filt[4].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.9001 r
+  filt[4].u_dot/intadd_220/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.9430 f
+  filt[4].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.9557 r
+  filt[4].u_dot/intadd_215/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     1.0055 f
+  filt[4].u_dot/intadd_213/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     1.0426 f
+  filt[4].u_dot/intadd_213/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0714 f
+  filt[4].u_dot/U30/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0841 r
+  filt[4].u_dot/intadd_212/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.1270 f
+  filt[4].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     1.1270 f
+  U1608/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.1395 r
+  U1610/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.1580 f
+  U1749/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1695 r
+  U1750/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1800 f
+  U1751/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.2024 r
+  U1752/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.2249 f
+  U1753/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.2520 r
+  U1754/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0213     1.2733 f
+  U1983/Y (AOI21_X0P5N_A9PP84TSL_C14)                   0.0200     1.2933 r
+  U1984/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0102     1.3035 f
+  U1985/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0175     1.3210 r
+  filt[4].acc_reg[14]/D (DFFQA_X0P7N_A9PP84TSL_C14)     0.0000     1.3210 r
+  data arrival time                                                1.3210
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[4].acc_reg[14]/CK (DFFQA_X0P7N_A9PP84TSL_C14)    0.0000     1.9500 r
+  library setup time                                   -0.0172     1.9328
+  data required time                                               1.9328
+  --------------------------------------------------------------------------
+  data required time                                               1.9328
+  data arrival time                                               -1.3210
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6118
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[4].acc_reg[11]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[4].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     0.0578 r
+  filt[4].u_dot/U5/Y (INV_X1P5R_A9PP84TSL_C14)          0.0606     0.1184 f
+  filt[4].u_dot/U4/Y (BUF_X3N_A9PP84TSL_C14)            0.0691     0.1875 f
+  filt[4].u_dot/U15/Y (DLY2_X2N_A9PP84TSL_C14)          0.0765     0.2641 f
+  filt[4].u_dot/U14/Y (DLY2_X2N_A9PP84TSL_C14)          0.0809     0.3450 f
+  filt[4].u_dot/U2189/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0243     0.3693 f
+  filt[4].u_dot/U2190/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0232     0.3925 r
+  filt[4].u_dot/U2192/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0174     0.4099 f
+  filt[4].u_dot/U2193/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0170     0.4268 r
+  filt[4].u_dot/U2194/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0128     0.4397 f
+  filt[4].u_dot/U2195/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4523 r
+  filt[4].u_dot/U2360/Y (NOR2_X0P5F_A9PP84TSL_C14)      0.0194     0.4717 f
+  filt[4].u_dot/U2452/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0389     0.5106 f
+  filt[4].u_dot/U2781/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0402     0.5507 f
+  filt[4].u_dot/intadd_261/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0317     0.5824 f
+  filt[4].u_dot/U2705/Y (INV_X0P7R_A9PP84TSL_C14)       0.0144     0.5968 r
+  filt[4].u_dot/U2749/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0503     0.6471 f
+  filt[4].u_dot/intadd_223/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0543     0.7015 r
+  filt[4].u_dot/intadd_222/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0443     0.7457 f
+  filt[4].u_dot/U1543/Y (INV_X0P7R_A9PP84TSL_C14)       0.0119     0.7576 r
+  filt[4].u_dot/intadd_221/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0426     0.8003 f
+  filt[4].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8129 r
+  filt[4].u_dot/intadd_219/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0334     0.8463 r
+  filt[4].u_dot/intadd_219/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0273     0.8737 r
+  filt[4].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.8876 f
+  filt[4].u_dot/intadd_220/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.9339 r
+  filt[4].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.9480 f
+  filt[4].u_dot/intadd_215/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0535     1.0016 r
+  filt[4].u_dot/intadd_213/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0348     1.0364 r
+  filt[4].u_dot/intadd_213/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0273     1.0637 r
+  filt[4].u_dot/U30/Y (INV_X0P7R_A9PP84TSL_C14)         0.0140     1.0777 f
+  filt[4].u_dot/intadd_212/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     1.1240 r
+  filt[4].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     1.1240 r
+  U1608/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0139     1.1379 f
+  U1610/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0224     1.1604 r
+  U1611/Y (AO21A1AI2_X0P5N_A9PP84TSL_C14)               0.0148     1.1752 f
+  U1612/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0273     1.2025 r
+  U1613/Y (NAND2_X0P5R_A9PP84TSL_C14)                   0.0168     1.2192 f
+  U1840/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0134     1.2327 r
+  U1867/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0237     1.2564 f
+  U1868/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0179     1.2743 r
+  U1869/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0099     1.2842 f
+  U1870/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0174     1.3016 r
+  filt[4].acc_reg[11]/D (DFFQA_X0P7N_A9PP84TSL_C14)     0.0000     1.3016 r
+  data arrival time                                                1.3016
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[4].acc_reg[11]/CK (DFFQA_X0P7N_A9PP84TSL_C14)    0.0000     1.9500 r
+  library setup time                                   -0.0171     1.9329
+  data required time                                               1.9329
+  --------------------------------------------------------------------------
+  data required time                                               1.9329
+  data arrival time                                               -1.3016
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6312
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[4].acc_reg[12]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[4].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     0.0578 r
+  filt[4].u_dot/U5/Y (INV_X1P5R_A9PP84TSL_C14)          0.0606     0.1184 f
+  filt[4].u_dot/U4/Y (BUF_X3N_A9PP84TSL_C14)            0.0691     0.1875 f
+  filt[4].u_dot/U15/Y (DLY2_X2N_A9PP84TSL_C14)          0.0765     0.2641 f
+  filt[4].u_dot/U14/Y (DLY2_X2N_A9PP84TSL_C14)          0.0809     0.3450 f
+  filt[4].u_dot/U2189/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0243     0.3693 f
+  filt[4].u_dot/U2190/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0232     0.3925 r
+  filt[4].u_dot/U2192/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0174     0.4099 f
+  filt[4].u_dot/U2193/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0170     0.4268 r
+  filt[4].u_dot/U2194/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0128     0.4397 f
+  filt[4].u_dot/U2195/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4523 r
+  filt[4].u_dot/U2360/Y (NOR2_X0P5F_A9PP84TSL_C14)      0.0194     0.4717 f
+  filt[4].u_dot/U2452/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0389     0.5106 f
+  filt[4].u_dot/U2781/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0402     0.5507 f
+  filt[4].u_dot/intadd_261/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0317     0.5824 f
+  filt[4].u_dot/U2705/Y (INV_X0P7R_A9PP84TSL_C14)       0.0144     0.5968 r
+  filt[4].u_dot/U2749/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0503     0.6471 f
+  filt[4].u_dot/intadd_223/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0543     0.7015 r
+  filt[4].u_dot/intadd_222/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0443     0.7457 f
+  filt[4].u_dot/U1543/Y (INV_X0P7R_A9PP84TSL_C14)       0.0119     0.7576 r
+  filt[4].u_dot/intadd_221/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0426     0.8003 f
+  filt[4].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8129 r
+  filt[4].u_dot/intadd_219/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0334     0.8463 r
+  filt[4].u_dot/intadd_219/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0273     0.8737 r
+  filt[4].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.8876 f
+  filt[4].u_dot/intadd_220/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.9339 r
+  filt[4].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.9480 f
+  filt[4].u_dot/intadd_215/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0535     1.0016 r
+  filt[4].u_dot/intadd_213/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0348     1.0364 r
+  filt[4].u_dot/intadd_213/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0273     1.0637 r
+  filt[4].u_dot/U30/Y (INV_X0P7R_A9PP84TSL_C14)         0.0140     1.0777 f
+  filt[4].u_dot/intadd_212/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     1.1240 r
+  filt[4].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     1.1240 r
+  U1608/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0139     1.1379 f
+  U1610/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0224     1.1604 r
+  U1611/Y (AO21A1AI2_X0P5N_A9PP84TSL_C14)               0.0148     1.1752 f
+  U1612/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0273     1.2025 r
+  U1613/Y (NAND2_X0P5R_A9PP84TSL_C14)                   0.0168     1.2192 f
+  U1840/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0134     1.2327 r
+  U1841/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0096     1.2422 f
+  U1843/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0233     1.2656 r
+  U1844/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0113     1.2769 f
+  U1845/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0180     1.2948 r
+  filt[4].acc_reg[12]/D (DFFQA_X0P7N_A9PP84TSL_C14)     0.0000     1.2948 r
+  data arrival time                                                1.2948
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[4].acc_reg[12]/CK (DFFQA_X0P7N_A9PP84TSL_C14)    0.0000     1.9500 r
+  library setup time                                   -0.0171     1.9329
+  data required time                                               1.9329
+  --------------------------------------------------------------------------
+  data required time                                               1.9329
+  data arrival time                                               -1.2948
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6381
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[4].acc_reg[13]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[4].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     0.0578 r
+  filt[4].u_dot/U5/Y (INV_X1P5R_A9PP84TSL_C14)          0.0606     0.1184 f
+  filt[4].u_dot/U4/Y (BUF_X3N_A9PP84TSL_C14)            0.0691     0.1875 f
+  filt[4].u_dot/U15/Y (DLY2_X2N_A9PP84TSL_C14)          0.0765     0.2641 f
+  filt[4].u_dot/U14/Y (DLY2_X2N_A9PP84TSL_C14)          0.0809     0.3450 f
+  filt[4].u_dot/U2162/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0243     0.3693 f
+  filt[4].u_dot/U2163/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0223     0.3916 r
+  filt[4].u_dot/U2165/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0175     0.4091 f
+  filt[4].u_dot/U2166/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0170     0.4261 r
+  filt[4].u_dot/U2167/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0128     0.4389 f
+  filt[4].u_dot/U2168/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4515 r
+  filt[4].u_dot/U2169/Y (NOR2XB_X0P5N_A9PP84TSL_C14)    0.0193     0.4708 f
+  filt[4].u_dot/U2474/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0392     0.5100 f
+  filt[4].u_dot/U2738/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0468     0.5568 r
+  filt[4].u_dot/U2479/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.5709 f
+  filt[4].u_dot/intadd_257/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0363     0.6071 f
+  filt[4].u_dot/intadd_257/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.6527 r
+  filt[4].u_dot/U1741/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6659 f
+  filt[4].u_dot/intadd_256/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.7183 r
+  filt[4].u_dot/intadd_253/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.7480 r
+  filt[4].u_dot/U1542/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7620 f
+  filt[4].u_dot/intadd_221/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.8083 r
+  filt[4].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.8224 f
+  filt[4].u_dot/intadd_219/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.8586 f
+  filt[4].u_dot/intadd_219/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8875 f
+  filt[4].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.9001 r
+  filt[4].u_dot/intadd_220/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.9430 f
+  filt[4].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.9557 r
+  filt[4].u_dot/intadd_215/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     1.0055 f
+  filt[4].u_dot/intadd_213/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     1.0426 f
+  filt[4].u_dot/intadd_213/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0714 f
+  filt[4].u_dot/U30/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0841 r
+  filt[4].u_dot/intadd_212/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.1270 f
+  filt[4].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     1.1270 f
+  U1608/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.1395 r
+  U1610/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.1580 f
+  U1749/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1695 r
+  U1750/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1800 f
+  U1751/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.2024 r
+  U1752/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.2249 f
+  U1753/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.2520 r
+  U2206/Y (NAND2_X0P5R_A9PP84TSL_C14)                   0.0192     1.2712 f
+  U2207/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0134     1.2846 r
+  U2208/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0091     1.2937 f
+  filt[4].acc_reg[13]/D (DFFQA_X0P7N_A9PP84TSL_C14)     0.0000     1.2937 f
+  data arrival time                                                1.2937
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[4].acc_reg[13]/CK (DFFQA_X0P7N_A9PP84TSL_C14)    0.0000     1.9500 r
+  library setup time                                   -0.0171     1.9329
+  data required time                                               1.9329
+  --------------------------------------------------------------------------
+  data required time                                               1.9329
+  data arrival time                                               -1.2937
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6392
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[6].acc_reg[15]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0423     0.0423 f
+  filt[6].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_1)
+                                                        0.0000     0.0423 f
+  filt[6].u_dot/U6/Y (INV_X1R_A9PP84TSL_C14)            0.0651     0.1073 r
+  filt[6].u_dot/U16/Y (DLY2_X2N_A9PP84TSL_C14)          0.0900     0.1973 r
+  filt[6].u_dot/U1/Y (DLY2_X2N_A9PP84TSL_C14)           0.0873     0.2846 r
+  filt[6].u_dot/U1196/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0259     0.3105 r
+  filt[6].u_dot/U1197/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0192     0.3297 f
+  filt[6].u_dot/U1199/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0193     0.3490 r
+  filt[6].u_dot/U1200/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0149     0.3639 f
+  filt[6].u_dot/U1201/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0100     0.3740 r
+  filt[6].u_dot/U1202/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0208     0.3948 f
+  filt[6].u_dot/U1203/Y (NOR2_X0P5F_A9PP84TSL_C14)      0.0259     0.4207 r
+  filt[6].u_dot/U2798/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0323     0.4531 r
+  filt[6].u_dot/U2799/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.4671 f
+  filt[6].u_dot/intadd_128/U4/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.5135 r
+  filt[6].u_dot/U2482/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.5267 f
+  filt[6].u_dot/intadd_151/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0346     0.5613 f
+  filt[6].u_dot/intadd_151/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.6068 r
+  filt[6].u_dot/U1743/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6200 f
+  filt[6].u_dot/intadd_150/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.6724 r
+  filt[6].u_dot/intadd_147/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.7022 r
+  filt[6].u_dot/U1544/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7161 f
+  filt[6].u_dot/intadd_115/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.7624 r
+  filt[6].u_dot/U1541/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.7765 f
+  filt[6].u_dot/intadd_113/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.8127 f
+  filt[6].u_dot/intadd_113/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8416 f
+  filt[6].u_dot/U1534/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8543 r
+  filt[6].u_dot/intadd_114/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.8972 f
+  filt[6].u_dot/U1103/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.9098 r
+  filt[6].u_dot/intadd_109/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     0.9597 f
+  filt[6].u_dot/intadd_107/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     0.9967 f
+  filt[6].u_dot/intadd_107/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0255 f
+  filt[6].u_dot/U35/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0382 r
+  filt[6].u_dot/intadd_106/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.0811 f
+  filt[6].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_1)
+                                                        0.0000     1.0811 f
+  U1616/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.0937 r
+  U1627/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.1121 f
+  U1779/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1237 r
+  U1780/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1341 f
+  U1781/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.1565 r
+  U1782/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.1790 f
+  U1783/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.2061 r
+  U1784/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0213     1.2274 f
+  U1786/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0254     1.2528 r
+  U1787/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0112     1.2640 f
+  U1788/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0193     1.2833 r
+  filt[6].acc_reg[15]/D (DFFQA_X4N_A9PP84TSL_C14)       0.0000     1.2833 r
+  data arrival time                                                1.2833
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[6].acc_reg[15]/CK (DFFQA_X4N_A9PP84TSL_C14)      0.0000     1.9500 r
+  library setup time                                   -0.0173     1.9327
+  data required time                                               1.9327
+  --------------------------------------------------------------------------
+  data required time                                               1.9327
+  data arrival time                                               -1.2833
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6494
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[4].acc_reg[10]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[4].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     0.0578 r
+  filt[4].u_dot/U5/Y (INV_X1P5R_A9PP84TSL_C14)          0.0606     0.1184 f
+  filt[4].u_dot/U4/Y (BUF_X3N_A9PP84TSL_C14)            0.0691     0.1875 f
+  filt[4].u_dot/U15/Y (DLY2_X2N_A9PP84TSL_C14)          0.0765     0.2641 f
+  filt[4].u_dot/U14/Y (DLY2_X2N_A9PP84TSL_C14)          0.0809     0.3450 f
+  filt[4].u_dot/U2189/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0243     0.3693 f
+  filt[4].u_dot/U2190/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0232     0.3925 r
+  filt[4].u_dot/U2192/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0174     0.4099 f
+  filt[4].u_dot/U2193/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0170     0.4268 r
+  filt[4].u_dot/U2194/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0128     0.4397 f
+  filt[4].u_dot/U2195/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4523 r
+  filt[4].u_dot/U2360/Y (NOR2_X0P5F_A9PP84TSL_C14)      0.0194     0.4717 f
+  filt[4].u_dot/U2452/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0389     0.5106 f
+  filt[4].u_dot/U2781/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0402     0.5507 f
+  filt[4].u_dot/intadd_261/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0317     0.5824 f
+  filt[4].u_dot/U2705/Y (INV_X0P7R_A9PP84TSL_C14)       0.0144     0.5968 r
+  filt[4].u_dot/U2749/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0503     0.6471 f
+  filt[4].u_dot/intadd_223/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0543     0.7015 r
+  filt[4].u_dot/intadd_222/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0443     0.7457 f
+  filt[4].u_dot/U1543/Y (INV_X0P7R_A9PP84TSL_C14)       0.0119     0.7576 r
+  filt[4].u_dot/intadd_221/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0426     0.8003 f
+  filt[4].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8129 r
+  filt[4].u_dot/intadd_219/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0334     0.8463 r
+  filt[4].u_dot/intadd_219/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0273     0.8737 r
+  filt[4].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.8876 f
+  filt[4].u_dot/intadd_220/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.9339 r
+  filt[4].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.9480 f
+  filt[4].u_dot/intadd_215/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0535     1.0016 r
+  filt[4].u_dot/intadd_213/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0348     1.0364 r
+  filt[4].u_dot/intadd_213/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0273     1.0637 r
+  filt[4].u_dot/U30/Y (INV_X0P7R_A9PP84TSL_C14)         0.0140     1.0777 f
+  filt[4].u_dot/intadd_212/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     1.1240 r
+  filt[4].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_3)
+                                                        0.0000     1.1240 r
+  U1608/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0139     1.1379 f
+  U1610/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0224     1.1604 r
+  U1611/Y (AO21A1AI2_X0P5N_A9PP84TSL_C14)               0.0148     1.1752 f
+  U1612/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0273     1.2025 r
+  U1613/Y (NAND2_X0P5R_A9PP84TSL_C14)                   0.0168     1.2192 f
+  U1840/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0134     1.2327 r
+  U1867/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0237     1.2564 f
+  U2177/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0141     1.2705 r
+  U2178/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0092     1.2797 f
+  filt[4].acc_reg[10]/D (DFFQA_X0P7N_A9PP84TSL_C14)     0.0000     1.2797 f
+  data arrival time                                                1.2797
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[4].acc_reg[10]/CK (DFFQA_X0P7N_A9PP84TSL_C14)    0.0000     1.9500 r
+  library setup time                                   -0.0171     1.9329
+  data required time                                               1.9329
+  --------------------------------------------------------------------------
+  data required time                                               1.9329
+  data arrival time                                               -1.2797
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6532
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[6].acc_reg[14]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0423     0.0423 f
+  filt[6].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_1)
+                                                        0.0000     0.0423 f
+  filt[6].u_dot/U6/Y (INV_X1R_A9PP84TSL_C14)            0.0651     0.1073 r
+  filt[6].u_dot/U16/Y (DLY2_X2N_A9PP84TSL_C14)          0.0900     0.1973 r
+  filt[6].u_dot/U1/Y (DLY2_X2N_A9PP84TSL_C14)           0.0873     0.2846 r
+  filt[6].u_dot/U1196/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0259     0.3105 r
+  filt[6].u_dot/U1197/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0192     0.3297 f
+  filt[6].u_dot/U1199/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0193     0.3490 r
+  filt[6].u_dot/U1200/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0149     0.3639 f
+  filt[6].u_dot/U1201/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0100     0.3740 r
+  filt[6].u_dot/U1202/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0208     0.3948 f
+  filt[6].u_dot/U1203/Y (NOR2_X0P5F_A9PP84TSL_C14)      0.0259     0.4207 r
+  filt[6].u_dot/U2798/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0323     0.4531 r
+  filt[6].u_dot/U2799/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.4671 f
+  filt[6].u_dot/intadd_128/U4/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.5135 r
+  filt[6].u_dot/U2482/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.5267 f
+  filt[6].u_dot/intadd_151/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0346     0.5613 f
+  filt[6].u_dot/intadd_151/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.6068 r
+  filt[6].u_dot/U1743/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6200 f
+  filt[6].u_dot/intadd_150/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.6724 r
+  filt[6].u_dot/intadd_147/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.7022 r
+  filt[6].u_dot/U1544/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7161 f
+  filt[6].u_dot/intadd_115/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.7624 r
+  filt[6].u_dot/U1541/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.7765 f
+  filt[6].u_dot/intadd_113/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.8127 f
+  filt[6].u_dot/intadd_113/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8416 f
+  filt[6].u_dot/U1534/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8543 r
+  filt[6].u_dot/intadd_114/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.8972 f
+  filt[6].u_dot/U1103/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.9098 r
+  filt[6].u_dot/intadd_109/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     0.9597 f
+  filt[6].u_dot/intadd_107/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     0.9967 f
+  filt[6].u_dot/intadd_107/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0255 f
+  filt[6].u_dot/U35/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0382 r
+  filt[6].u_dot/intadd_106/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.0811 f
+  filt[6].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_1)
+                                                        0.0000     1.0811 f
+  U1616/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.0937 r
+  U1627/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.1121 f
+  U1779/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1237 r
+  U1780/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1341 f
+  U1781/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.1565 r
+  U1782/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.1790 f
+  U1783/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.2061 r
+  U1784/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0213     1.2274 f
+  U1889/Y (AOI21_X0P5N_A9PP84TSL_C14)                   0.0200     1.2474 r
+  U1890/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0102     1.2576 f
+  U1891/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0175     1.2752 r
+  filt[6].acc_reg[14]/D (DFFQA_X0P7N_A9PP84TSL_C14)     0.0000     1.2752 r
+  data arrival time                                                1.2752
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[6].acc_reg[14]/CK (DFFQA_X0P7N_A9PP84TSL_C14)    0.0000     1.9500 r
+  library setup time                                   -0.0171     1.9329
+  data required time                                               1.9329
+  --------------------------------------------------------------------------
+  data required time                                               1.9329
+  data arrival time                                               -1.2752
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6577
+
+
+  Startpoint: u_lfsr/r_reg[2]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[3].acc_reg[15]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[2]/CK (DFFQA_X4N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[2]/Q (DFFQA_X4N_A9PP84TSL_C14)           0.0778     0.0778 r
+  filt[3].u_dot/r[2] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_4)
+                                                        0.0000     0.0778 r
+  filt[3].u_dot/U49/Y (DLY2_X2N_A9PP84TSL_C14)          0.0843     0.1621 r
+  filt[3].u_dot/U57/Y (DLY2_X2N_A9PP84TSL_C14)          0.0819     0.2440 r
+  filt[3].u_dot/U58/Y (DLY2_X2N_A9PP84TSL_C14)          0.0821     0.3262 r
+  filt[3].u_dot/U2199/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0246     0.3508 f
+  filt[3].u_dot/U2200/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0168     0.3675 r
+  filt[3].u_dot/U2201/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0127     0.3803 f
+  filt[3].u_dot/U2202/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.3928 r
+  filt[3].u_dot/U2203/Y (NOR2XB_X0P5N_A9PP84TSL_C14)    0.0196     0.4124 f
+  filt[3].u_dot/U2508/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0392     0.4516 f
+  filt[3].u_dot/U2772/S (ADDF_X0P5N_A9PP84TSL_C14)      0.0468     0.4984 r
+  filt[3].u_dot/U2513/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.5125 f
+  filt[3].u_dot/intadd_310/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0363     0.5487 f
+  filt[3].u_dot/intadd_310/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.5943 r
+  filt[3].u_dot/U1775/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6075 f
+  filt[3].u_dot/intadd_309/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.6599 r
+  filt[3].u_dot/intadd_306/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.6896 r
+  filt[3].u_dot/U1576/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7036 f
+  filt[3].u_dot/intadd_274/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.7499 r
+  filt[3].u_dot/U1573/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.7640 f
+  filt[3].u_dot/intadd_272/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.8002 f
+  filt[3].u_dot/intadd_272/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8291 f
+  filt[3].u_dot/U1566/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8417 r
+  filt[3].u_dot/intadd_273/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.8847 f
+  filt[3].u_dot/U1135/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.8973 r
+  filt[3].u_dot/intadd_268/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     0.9472 f
+  filt[3].u_dot/intadd_266/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     0.9842 f
+  filt[3].u_dot/intadd_266/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0130 f
+  filt[3].u_dot/U68/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0257 r
+  filt[3].u_dot/intadd_265/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.0686 f
+  filt[3].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_4)
+                                                        0.0000     1.0686 f
+  U1658/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.0811 r
+  U1660/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.0996 f
+  U1734/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1112 r
+  U1735/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1216 f
+  U1736/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.1440 r
+  U1737/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.1665 f
+  U1738/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.1936 r
+  U1739/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0213     1.2149 f
+  U1741/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0254     1.2403 r
+  U1742/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0112     1.2515 f
+  U1743/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0193     1.2708 r
+  filt[3].acc_reg[15]/D (DFFQA_X4N_A9PP84TSL_C14)       0.0000     1.2708 r
+  data arrival time                                                1.2708
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[3].acc_reg[15]/CK (DFFQA_X4N_A9PP84TSL_C14)      0.0000     1.9500 r
+  library setup time                                   -0.0174     1.9326
+  data required time                                               1.9326
+  --------------------------------------------------------------------------
+  data required time                                               1.9326
+  data arrival time                                               -1.2708
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6618
+
+
+  Startpoint: u_lfsr/r_reg[1]
+              (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: filt[2].acc_reg[15]
+            (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  sc_conv            Zero                  sc9mcpp84_12lpplus_base_slvt_c14_sspg_sigcmax_max_0p72v_125c
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock clk (rise edge)                                 0.0000     0.0000
+  clock network delay (ideal)                           0.0000     0.0000
+  u_lfsr/r_reg[1]/CK (DFFQA_X1N_A9PP84TSL_C14)          0.0000     0.0000 r
+  u_lfsr/r_reg[1]/Q (DFFQA_X1N_A9PP84TSL_C14)           0.0578     0.0578 r
+  filt[2].u_dot/r[1] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_5)
+                                                        0.0000     0.0578 r
+  filt[2].u_dot/U14/Y (INV_X1R_A9PP84TSL_C14)           0.0701     0.1279 f
+  filt[2].u_dot/U6/Y (DLY2_X4N_A9PP84TSL_C14)           0.1035     0.2315 f
+  filt[2].u_dot/U2/Y (BUFH_X2N_A9PP84TSL_C14)           0.0616     0.2931 f
+  filt[2].u_dot/U2062/Y (OA21B_X0P5N_A9PP84TSL_C14)     0.0242     0.3173 f
+  filt[2].u_dot/U2063/Y (AOI22_X0P5N_A9PP84TSL_C14)     0.0253     0.3426 r
+  filt[2].u_dot/U2065/CON (CGENI_X1N_A9PP84TSL_C14)     0.0155     0.3582 f
+  filt[2].u_dot/U2066/CON (CGENI_X0P7N_A9PP84TSL_C14)   0.0166     0.3748 r
+  filt[2].u_dot/U2067/Y (AO21B_X0P5N_A9PP84TSL_C14)     0.0127     0.3875 f
+  filt[2].u_dot/U2068/Y (OAI211_X0P5N_A9PP84TSL_C14)    0.0126     0.4000 r
+  filt[2].u_dot/U2069/Y (NOR2XB_X0P5N_A9PP84TSL_C14)    0.0168     0.4168 f
+  filt[2].u_dot/U2798/CO (ADDF_X0P5N_A9PP84TSL_C14)     0.0367     0.4535 f
+  filt[2].u_dot/intadd_340/U4/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0468     0.5003 r
+  filt[2].u_dot/U2480/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.5135 f
+  filt[2].u_dot/intadd_363/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0346     0.5481 f
+  filt[2].u_dot/intadd_363/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0455     0.5936 r
+  filt[2].u_dot/U1741/Y (INV_X0P7R_A9PP84TSL_C14)       0.0132     0.6069 f
+  filt[2].u_dot/intadd_362/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0524     0.6593 r
+  filt[2].u_dot/intadd_359/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0297     0.6890 r
+  filt[2].u_dot/U1542/Y (INV_X0P7R_A9PP84TSL_C14)       0.0140     0.7030 f
+  filt[2].u_dot/intadd_327/U3/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0463     0.7493 r
+  filt[2].u_dot/U1539/Y (INV_X0P7R_A9PP84TSL_C14)       0.0141     0.7633 f
+  filt[2].u_dot/intadd_325/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0362     0.7996 f
+  filt[2].u_dot/intadd_325/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     0.8284 f
+  filt[2].u_dot/U1532/Y (INV_X0P7R_A9PP84TSL_C14)       0.0126     0.8411 r
+  filt[2].u_dot/intadd_326/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     0.8840 f
+  filt[2].u_dot/U1101/Y (INV_X0P7R_A9PP84TSL_C14)       0.0127     0.8967 r
+  filt[2].u_dot/intadd_321/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0498     0.9465 f
+  filt[2].u_dot/intadd_319/U3/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0370     0.9835 f
+  filt[2].u_dot/intadd_319/U2/CO (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0289     1.0124 f
+  filt[2].u_dot/U33/Y (INV_X0P7R_A9PP84TSL_C14)         0.0126     1.0250 r
+  filt[2].u_dot/intadd_318/U2/S (ADDF_X0P5N_A9PP84TSL_C14)
+                                                        0.0429     1.0680 f
+  filt[2].u_dot/sum[7] (sc_dot_K243_WMAG5_LFSR_N5_SUM_W9_5)
+                                                        0.0000     1.0680 f
+  U1594/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0125     1.0805 r
+  U1602/CON (CGENI_X0P7N_A9PP84TSL_C14)                 0.0184     1.0989 f
+  U1719/Y (INV_X0P7R_A9PP84TSL_C14)                     0.0116     1.1105 r
+  U1720/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0105     1.1210 f
+  U1721/Y (NOR3_X0P5F_A9PP84TSL_C14)                    0.0224     1.1434 r
+  U1722/Y (NAND3_X0P5R_A9PP84TSL_C14)                   0.0225     1.1659 f
+  U1723/Y (OA21A1OI2_X0P5N_A9PP84TSL_C14)               0.0270     1.1929 r
+  U1724/Y (OAI21_X0P5N_A9PP84TSL_C14)                   0.0213     1.2143 f
+  U1726/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0254     1.2396 r
+  U1727/Y (NOR2_X0P5F_A9PP84TSL_C14)                    0.0112     1.2508 f
+  U1728/Y (AOI211_X0P5N_A9PP84TSL_C14)                  0.0193     1.2701 r
+  filt[2].acc_reg[15]/D (DFFQA_X4N_A9PP84TSL_C14)       0.0000     1.2701 r
+  data arrival time                                                1.2701
+
+  clock clk (rise edge)                                 2.0000     2.0000
+  clock network delay (ideal)                           0.0000     2.0000
+  clock uncertainty                                    -0.0500     1.9500
+  filt[2].acc_reg[15]/CK (DFFQA_X4N_A9PP84TSL_C14)      0.0000     1.9500 r
+  library setup time                                   -0.0174     1.9326
+  data required time                                               1.9326
+  --------------------------------------------------------------------------
+  data required time                                               1.9326
+  data arrival time                                               -1.2701
+  --------------------------------------------------------------------------
+  slack (MET)                                                      0.6625
+
+
+1
