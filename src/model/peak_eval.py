@@ -169,14 +169,20 @@ def main():
     hh, ww = H - 2 * R, W - 2 * R
     detail = []
     checked = 0
-    fig_case = None
-    for ti, te in enumerate(eval_times):
-        frames = frame_cache[te]
+    # figure cases: SC 5-bit LFSR, L=16, seed 1 -- one success, one failure
+    fig_ci = next((i for i, c in enumerate(cfgs) if c[1:] == (5, 4, 1)), None)
+    fig_cand = []                     # (time, exact global max, global peak dist)
+
+    def compute_maps(frames):
         maps = np.empty((len(cfgs), NF, hh * ww), dtype=np.float32)
         for f in range(NF):
             acc = V @ magnitude_maps(frames, kerns[f])                   # (ncfg, hh*ww)
             acc = acc.astype(np.int64)
             maps[:, f] = ((acc << WMAG) >> llog[:, None]).astype(np.float32)
+        return maps
+
+    for ti, te in enumerate(eval_times):
+        maps = compute_maps(frame_cache[te])
 
         # ---- checks 2 + 3 at every patch centre that uses this time ------
         for i in np.flatnonzero(meta[:, 0] == te):
@@ -211,9 +217,8 @@ def main():
             row["global_peak_dist"] = tie_aware_dist(ex.max(axis=0).reshape(hh, ww),
                                                      sc.max(axis=0).reshape(hh, ww), (hh, ww))
             detail.append(row)
-        if fig_case is None or ex.max() > fig_case[0]:
-            fig_case = (float(ex.max()), te, maps[[0] + [i for i, c in enumerate(cfgs)
-                                                         if c[1:3] in ((5, 4), (5, 5), (7, 5)) and c[3] == 1]].copy())
+            if ci == fig_ci:
+                fig_cand.append((te, float(ex.max()), row["global_peak_dist"]))
         if ti % 10 == 0 or ti == len(eval_times) - 1:
             print(f"  time {ti + 1}/{len(eval_times)} done ({time.time() - t0:.0f} s)")
     print(f"check 2+3: exact and SC maps match C_ref / sc_model at {checked} patch centres")
@@ -263,9 +268,13 @@ def main():
         rows = [s for s in summary if s["lfsr_n"] == n]
         Ls = [s["L"] for s in rows]
         ax[0].plot(Ls, [s["map_nrmse"] * 100 for s in rows], "o-", label=f"LFSR {n}-bit")
-        ax[1].plot(Ls, [s["global_peak_dist_mean"] for s in rows], "o-", label=f"LFSR {n}-bit")
+        ax[1].plot(Ls, [s["global_peak_within_3px"] * 100 for s in rows], "o-", label=f"LFSR {n}-bit")
         ax[2].plot(Ls, [s["global_dir_match"] * 100 for s in rows], "o-", label=f"LFSR {n}-bit")
-    for a, t in zip(ax, ["Response-map NRMSE (%)", "Global peak error (px)",
+    ax[0].axhline(10, color="gray", ls="--", lw=1)
+    ax[0].text(16, 11, "proposal target 10%", color="gray", fontsize=8)
+    ax[2].axhline(100 / NF, color="gray", ls="--", lw=1)
+    ax[2].text(16, 100 / NF + 2, f"chance ({100 / NF:.1f}%)", color="gray", fontsize=8)
+    for a, t in zip(ax, ["Response-map NRMSE (%)", "Global peak within 3 px (%)",
                          "Direction agreement (%)"]):
         a.set_xscale("log", base=2)
         a.set_xticks([1 << l for l in L_LOGS])
@@ -273,25 +282,56 @@ def main():
         a.set_xlabel("stream length L")
         a.set_title(t)
         a.grid(alpha=0.3)
+    ax[1].set_ylim(0, 105)
+    ax[2].set_ylim(0, 105)
     ax[0].legend()
-    fig.suptitle(f"SC vs exact on Birds, {len(eval_times)} time points x {len(SEEDS)} seeds")
+    fig.suptitle(f"SC vs exact on Birds: {len(eval_times)} time points x {len(SEEDS)} seeds "
+                 f"(L = full LFSR period is exact)")
     fig.tight_layout()
     fig.savefig(os.path.join(args.out_dir, "peak_vs_L.png"), dpi=150)
+    plt.close(fig)
 
-    _, te, mp = fig_case
-    best_f = int(np.argmax(mp[0].max(axis=1)))
-    titles = ["exact", "SC 5-bit L=16", "SC 5-bit L=32", "SC 7-bit L=32"]
-    fig, ax = plt.subplots(1, len(mp), figsize=(4 * len(mp), 3.6))
-    for a, m, t in zip(ax, mp, titles):
-        im = a.imshow(m[best_f].reshape(hh, ww), cmap="RdBu_r")
-        y, x = np.unravel_index(np.argmax(m[best_f]), (hh, ww))
-        a.plot(x, y, "k+", ms=14, mew=2)
-        a.set_title(t)
-        a.axis("off")
-        fig.colorbar(im, ax=a, fraction=0.035)
-    fig.suptitle(f"Filter {best_f} response, t_end = {te} us (+ = peak; seed 1)")
-    fig.tight_layout()
-    fig.savefig(os.path.join(args.out_dir, "response_maps.png"), dpi=150)
+    # ---- response maps: one success and one failure of SC 5-bit, L = 16 --
+    if fig_ci is None or not fig_cand:
+        print("5-bit LFSR not in the sweep -- skipping response_maps.png")
+        return
+    t_rec0 = int(ev["ts"][0])
+    ok = [c for c in fig_cand if c[2] == 0]
+    bad = [c for c in fig_cand if c[2] > 3]
+    cases = []
+    if ok:
+        cases.append(("peak kept", max(ok, key=lambda c: c[1])))
+    if bad:
+        cases.append(("peak jumps", max(bad, key=lambda c: c[2])))
+    show = [(0, "exact"), (fig_ci, "SC 5-bit, L=16"),
+            (next(i for i, c in enumerate(cfgs) if c[1:] == (5, 5, 1)), "SC 5-bit, L=32")]
+    fig, axs = plt.subplots(len(cases), len(show), figsize=(4.6 * len(show), 4.6 * len(cases)),
+                            squeeze=False, gridspec_kw=dict(hspace=0.45))
+    for row_ax, (label, (te, _, dist)) in zip(axs, cases):
+        mp = compute_maps(frame_cache[te])
+        # max over the 8 filters = strength of the best-matching direction
+        strength = [mp[ci].max(axis=0).reshape(hh, ww) for ci, _ in show]
+        peaks = [np.unravel_index(np.argmax(m), (hh, ww)) for m in strength]
+        dirs = [int(np.argmax(mp[ci].reshape(NF, -1).max(axis=1))) for ci, _ in show]
+        # zoom to a box holding every peak, with a margin
+        ys = [p[0] for p in peaks]; xs = [p[1] for p in peaks]
+        m = 30
+        y0, y1 = max(min(ys) - m, 0), min(max(ys) + m, hh)
+        x0, x1 = max(min(xs) - m, 0), min(max(xs) + m, ww)
+        vmax = float(strength[0][y0:y1, x0:x1].max())
+        for a, (ci, title), mm, (py, px), d in zip(row_ax, show, strength, peaks, dirs):
+            im = a.imshow(np.clip(mm[y0:y1, x0:x1], 0, None), cmap="magma", vmin=0, vmax=vmax,
+                          extent=(x0 + R, x1 + R, y1 + R, y0 + R))
+            a.plot(peaks[0][1] + R, peaks[0][0] + R, "o", mfc="none", mec="cyan", ms=16, mew=2)
+            a.plot(px + R, py + R, "+", color="lime", ms=16, mew=2.5)
+            a.set_title(f"{title}\npeak at ({px + R}, {py + R}), filter {d}", fontsize=10)
+            a.set_xlabel("x (pixel)")
+        row_ax[0].set_ylabel(f"{label}\nt = {(te - t_rec0) / 1e6:.3f} s\ny (pixel)")
+        fig.colorbar(im, ax=list(row_ax), fraction=0.02, label="max over 8 filters")
+    fig.suptitle("Gabor response (max over filters), cyan circle = exact peak, "
+                 "green + = this map's peak; shared colour scale per row")
+    fig.savefig(os.path.join(args.out_dir, "response_maps.png"), dpi=150, bbox_inches="tight")
+    plt.close(fig)
     print(f"wrote figures and CSVs to {args.out_dir} ({time.time() - t0:.0f} s)")
 
 

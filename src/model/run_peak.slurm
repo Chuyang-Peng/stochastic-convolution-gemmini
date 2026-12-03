@@ -39,6 +39,6 @@ spikeYsU16.bin  1jLZOyayoZ-aLMjLGFBxAvBey3M4vXBka 33679852
 spikePolsI8.bin 1-TWWsePwwBTWBipVxS2AWhGhyislHIlj 16839926
 EOF
 
-python $REPO/src/model/peak_eval.py --birds-dir $RAW \
+python -u $REPO/src/model/peak_eval.py --birds-dir $RAW \
     --testset $REPO/data/testset_birds/testset.npz --out-dir $OUT
 echo "commit: $(git -C $REPO rev-parse --short HEAD)" > $OUT/run_info.txt
