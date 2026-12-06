@@ -1,0 +1,20 @@
+diff --git a/src/main/scala/gemmini/PE.scala b/src/main/scala/gemmini/PE.scala
+index 07593d37..dbf6e9eb 100644
+--- a/src/main/scala/gemmini/PE.scala
++++ b/src/main/scala/gemmini/PE.scala
+@@ -20,7 +20,14 @@ class MacUnit[T <: Data](inputType: T, weightType: T, cType: T, dType: T) (impli
+     val out_d = Output(dType)
+   })
+ 
+-  io.out_d := io.in_c.mac(io.in_a, io.in_b)
++  // Group 8 ternary PE: in_a (the input matrix A) is only -1, 0 or +1,
++  // so in_a * in_b is +in_b, -in_b or 0. No multiplier.
++  val w    = io.out_d.getWidth
++  val a    = io.in_a.asUInt.asSInt
++  val b    = io.in_b.asUInt.asSInt.pad(w)
++  val c    = io.in_c.asUInt(w - 1, 0).asSInt
++  val prod = Mux(a === 0.S, 0.S, Mux(a(a.getWidth - 1), 0.S - b, b))
++  io.out_d := (c + prod).asUInt(w - 1, 0).asTypeOf(io.out_d)
+ }
+ 
+ // TODO update documentation
