@@ -6,3 +6,7 @@ __pycache__/
 
 # SC kernel: generated RTL test vectors and simulation binary
 data/sc_vectors/
+
+# Recorded videos: kept locally, submitted on Canvas (too large for git)
+*.mp4
+*.mov

@@ -87,10 +87,12 @@ def _mw(value, unit):
 def cycles_for(design, sc_cycles, gemmini_cycles):
     """Cycles for the whole 125-patch workload divided per patch (kernels: per patch)."""
     if design.startswith("sc"):
-        return sc_cycles                      # L + 1 per patch
+        return sc_cycles                      # L compute cycles per patch
     if design.startswith("Mesh"):
         return gemmini_cycles / 125.0         # measured Gemmini cycles for 125 patches
     return 1                                  # ternary kernel: one compute cycle
+                                              # (both kernels also take one start cycle,
+                                              #  excluded for both)
 
 
 def parse_dc(report_dir, sc_cycles, gemmini_cycles):
@@ -230,7 +232,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out-dir", default=os.path.join(REPO, "report", "latex", "fig"))
     ap.add_argument("--testset", default="testset_birds", help="which sc_sweep.csv to plot")
-    ap.add_argument("--sc-L", type=int, default=32, help="SC stream length used in synthesis (cycles = L + 1)")
+    ap.add_argument("--sc-L", type=int, default=32, help="SC stream length used in synthesis (= SC compute cycles per patch)")
     ap.add_argument("--gemmini-cycles", type=int, default=5520,
                     help="measured Gemmini cycles for all 125 patches (warm), same for stock and ternary PE")
     args = ap.parse_args()
@@ -239,7 +241,7 @@ def main():
     nrmse_figure(os.path.join(REPO, "results", "sc", args.testset, "sc_sweep.csv"),
                  os.path.join(args.out_dir, "nrmse_vs_L.pdf"))
 
-    rows = parse_dc(os.path.join(REPO, "results", "synthesis", "dc_reports"), args.sc_L + 1, args.gemmini_cycles)
+    rows = parse_dc(os.path.join(REPO, "results", "synthesis", "dc_reports"), args.sc_L, args.gemmini_cycles)
     write_summary(rows, os.path.join(REPO, "results", "synthesis", "summary.csv"))
     cost_figure(rows, os.path.join(args.out_dir, "cost_ratio.pdf"))
     mesh_comparison(rows, os.path.join(args.out_dir, "energy_per_patch.pdf"))

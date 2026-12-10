@@ -16,9 +16,10 @@ python src/analysis/make_report_figures.py
 | `report/latex/fig/peak_vs_L.png` | copied from `results/sc/peak/` (made by `src/model/peak_eval.py`) | Report Fig. 4, slides |
 | `report/latex/fig/response_maps.png` | copied from `results/sc/peak/` (made by `src/model/peak_eval.py`) | Report Fig. 5, slides |
 
-Options: `--gemmini-cycles` sets the measured Gemmini cycles for 125 patches (default 5520); `--testset testset` plots the synthetic test set instead of Birds; `--sc-L` sets the SC stream length assumed for synthesis (default 32, i.e. 33 cycles per patch); `--out-dir` changes where the figures go.
+Options: `--gemmini-cycles` sets the measured Gemmini cycles for 125 patches (default 5520); `--testset testset` plots the synthetic test set instead of Birds; `--sc-L` sets the SC stream length assumed for synthesis (default 32, i.e. 32 compute cycles per patch; the one start cycle that both kernels share is not counted); `--out-dir` changes where the figures go.
 
 Other figures:
 - `results/birds_inspection/input_patch.png` and `gabor_filter.png` (slides) come from `src/testset/inspect_testset.py` (also run by `build_birds_dataset.py`).
 - The block diagrams in the report (Fig. 1 and 2) are TikZ code inside `report/latex/main.tex`.
-- The charts in the slides are native PowerPoint charts with the values printed by this script.
+- `fig_cost_charts.py` draws the two cost charts used in the slides and the top-level README (`results/synthesis/cost_ratio.png`, `results/synthesis/energy_per_patch.png`): `python src/analysis/fig_cost_charts.py`.
+- The other charts in the slides use the values printed by this script.

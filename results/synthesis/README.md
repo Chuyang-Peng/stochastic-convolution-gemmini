@@ -18,17 +18,18 @@ absolute PDK paths are replaced by `<PDK>`.
 | Scope | post-synthesis only, no place and route |
 
 Both designs have the same ports, the same parallelism (243 x 8 lanes) and the
-same weight storage, so they are compared one to one. Cycles per patch: SC
-needs L + 1 = 33 cycles (L = 32, exact with a 5-bit LFSR); the fixed-point
-kernel needs 1 compute cycle.
+same weight storage, so they are compared one to one. Cycles per patch are
+compute cycles: SC needs L = 32 (exact with a 5-bit LFSR), the fixed-point
+kernel needs 1. Both kernels also spend one start cycle per patch (load the
+seed, clear the counters), which is excluded for both.
 
 ## Results
 
 | Design | Clock (ns) | Area (um^2) | Setup slack (ns) | Dynamic (mW) | Leakage (mW) | Total power (mW) | Time per patch (ns) | Energy per patch (pJ) |
 |---|---|---|---|---|---|---|---|---|
-| SC `sc_conv` | 1.0 | 8,551 | 0.000 | 7.08 | 1.68 | 8.76 | 33 | 289 |
+| SC `sc_conv` | 1.0 | 8,551 | 0.000 | 7.08 | 1.68 | 8.76 | 32 | 280 |
 | Fixed `tern_conv` | 1.0 | 17,920 | 0.000 | 19.81 | 2.42 | 22.23 | 1 | 22 |
-| SC `sc_conv` | 2.0 | 8,694 | 0.603 | 3.06 | 1.36 | 4.42 | 66 | 292 |
+| SC `sc_conv` | 2.0 | 8,694 | 0.603 | 3.06 | 1.36 | 4.42 | 64 | 283 |
 | Fixed `tern_conv` | 2.0 | 17,928 | 0.814 | 9.66 | 2.29 | 11.95 | 2 | 24 |
 
 Energy per patch = total power x time per patch; one patch is 8 dot products
@@ -40,16 +41,16 @@ Energy per patch = total power x time per patch; one patch is 8 dot products
 |---|---|---|
 | Area | 0.48x | 0.48x |
 | Power | 0.39x | 0.37x |
-| Area x time per patch | 15.7x | 16.0x |
-| Energy per patch | 13.0x | 12.2x |
+| Area x time per patch | 15.3x | 15.5x |
+| Energy per patch | 12.6x | 11.8x |
 
 SC is about half the area and draws about 40% of the power, but every result
-takes 33 cycles instead of one, so per result it costs about 16x more
-area-time and about 12-13x more energy. The ratios hardly move between the
+takes 32 cycles instead of one, so per result it costs about 15x more
+area-time and about 12x more energy. The ratios hardly move between the
 two clocks.
 
 The energy conclusion does not depend on the switching-activity assumption:
-SC leakage alone is 55 pJ per patch at 1.0 ns (1.68 mW x 33 ns) and 90 pJ at
+SC leakage alone is 54 pJ per patch at 1.0 ns (1.68 mW x 32 ns) and 87 pJ at
 2.0 ns, already more than the fixed-point kernel's total energy (22-24 pJ).
 
 ## Notes on the reports

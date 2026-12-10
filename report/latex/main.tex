@@ -35,7 +35,7 @@ Department of Electrical and Computer Engineering, University of Virginia\\
 \maketitle
 
 \begin{abstract}
-Stochastic computing (SC) replaces a multiplier with a single gate acting on random bit streams, and recent event-camera accelerators such as SCIMITAR use it together with compute-in-memory, zero skipping and early termination. These techniques are usually evaluated together, so it is unclear how much of the reported efficiency SC itself provides. We isolate SC on SCIMITAR's own workload: spatiotemporal Gabor filters applied to 125 patches of the public Birds event recording, 1,000 dot products with 6-bit weights and ternary inputs. We run the workload on the Gemmini systolic array as a standard fixed-point reference and design two kernels in RTL with the same interface and $243 \times 8$ parallelism: an SC kernel with a shared LFSR, comparators and up/down counters, and a multiplier-free fixed-point kernel that only adds and subtracts. All three designs match an exact integer reference on all outputs. The SC kernel is exact whenever its stream covers a full LFSR period; shorter streams give 21--56\,\% NRMSE and move the strongest motion peak by more than 3 pixels in 15--43\,\% of frames. After synthesis in GF 12LP+, the exact SC kernel uses 0.48$\times$ the area and 0.37--0.39$\times$ the power of the fixed-point kernel, but needs 33 cycles per result instead of one, so it spends 12--13$\times$ more energy per patch. Its leakage energy alone exceeds the fixed-point kernel's total. Taking the result back to the platform, we replace the multiplier in each Gemmini PE with an add/subtract select; results and cycle counts are unchanged, and the synthesized $16 \times 16$ mesh shrinks by 10\,\% in area and 15--18\,\% in power, a real but diluted gain. On this workload, SC arithmetic by itself does not save energy.
+Stochastic computing (SC) replaces a multiplier with a single gate acting on random bit streams, and recent event-camera accelerators such as SCIMITAR use it together with compute-in-memory, zero skipping and early termination. These techniques are usually evaluated together, so it is unclear how much of the reported efficiency SC itself provides. We isolate SC on SCIMITAR's own workload: spatiotemporal Gabor filters applied to 125 patches of the public Birds event recording, 1,000 dot products with 6-bit weights and ternary inputs. We run the workload on the Gemmini systolic array as a standard fixed-point reference and design two kernels in RTL with the same interface and $243 \times 8$ parallelism: an SC kernel with a shared LFSR, comparators and up/down counters, and a multiplier-free fixed-point kernel that only adds and subtracts. All three designs match an exact integer reference on all outputs. The SC kernel is exact whenever its stream covers a full LFSR period; shorter streams give 21--56\,\% NRMSE and move the strongest motion peak by more than 3 pixels in 15--43\,\% of frames. After synthesis in GF 12LP+, the exact SC kernel uses 0.48$\times$ the area and 0.37--0.39$\times$ the power of the fixed-point kernel, but needs 32 compute cycles per result instead of one, so it spends about 12$\times$ more energy per patch. Its leakage energy alone exceeds the fixed-point kernel's total. Taking the result back to the platform, we replace the multiplier in each Gemmini PE with an add/subtract select; results and cycle counts are unchanged, and the synthesized $16 \times 16$ mesh shrinks by 10\,\% in area and 15--18\,\% in power, a real but diluted gain. On this workload, SC arithmetic by itself does not save energy.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -105,7 +105,7 @@ We build Gemmini with Chipyard in the default \code{GemminiRocketConfig} on UVA'
 \subsection{SC Kernel}
 \label{sec:sckernel}
 
-Figure~\ref{fig:sc} shows the datapath. Weights are stored in sign-magnitude form, with one sign bit and a 5-bit magnitude $|w_k| \le 31$. One $N$-bit LFSR produces a value $r$ every cycle and is shared by all $243 \times 8 = 1{,}944$ lanes. Lane $k$ of a filter emits a 1 when $x_k \neq 0$ and $r < |w_k|$, with $|w_k|$ scaled to the LFSR width. The comparator is the SNG, and gating it with the ternary input is the SC multiplication. The sign of the product, $\mathrm{sign}(x_k) \oplus \mathrm{sign}(w_k)$, decides whether the bit counts up or down in a binary popcount and accumulator per filter. Because addition is done by counting rather than by OR or MUX approximation, the summation itself is exact. After $L = 2^{\ell}$ cycles the output is $\widehat{y} = \mathrm{acc} \cdot 32 / L$. A patch takes $L + 1$ cycles, with all eight filters in parallel.
+Figure~\ref{fig:sc} shows the datapath. Weights are stored in sign-magnitude form, with one sign bit and a 5-bit magnitude $|w_k| \le 31$. One $N$-bit LFSR produces a value $r$ every cycle and is shared by all $243 \times 8 = 1{,}944$ lanes. Lane $k$ of a filter emits a 1 when $x_k \neq 0$ and $r < |w_k|$, with $|w_k|$ scaled to the LFSR width. The comparator is the SNG, and gating it with the ternary input is the SC multiplication. The sign of the product, $\mathrm{sign}(x_k) \oplus \mathrm{sign}(w_k)$, decides whether the bit counts up or down in a binary popcount and accumulator per filter. Because addition is done by counting rather than by OR or MUX approximation, the summation itself is exact. After $L = 2^{\ell}$ cycles the output is $\widehat{y} = \mathrm{acc} \cdot 32 / L$. A patch takes $L$ compute cycles, with all eight filters in parallel, plus one start cycle that loads the seed and clears the counters. The ternary kernel below has the same start cycle, so we compare compute cycles for both.
 
 \begin{figure}[t]
 \centering
@@ -135,7 +135,7 @@ Since $x_k \in \{-1, 0, +1\}$, the fixed-point product $x_k w_k$ is $+|w_k|$, $-
 \subsection{Ternary PE in Gemmini}
 \label{sec:tpe}
 
-The Gemmini baseline shows that the platform's multipliers only ever multiply by $-1$, $0$ or $+1$ in this workload, and SC cannot replace a systolic PE directly because an exact SC result takes 33 cycles while a PE accepts a new operand every cycle. We therefore also take the multiplier-free idea back into Gemmini. In every PE, Gemmini's \code{MacUnit} computes $d = c + a \cdot b$, where $a$ comes from the input matrix $A$ in both dataflows and $b$ is the weight. We replace the product with a select that passes $0$, $+b$ or $-b$ depending on $a$, keeping the 8-bit inputs and the 20-bit output, so the rest of the mesh, the dataflow and the software are unchanged. The change is one line of Chisel, kept as a patch in our repository. The modified PE is exact only for ternary $a$, so this is a workload-specific variant of Gemmini. We rerun the same Verilator test, and we synthesize the generated \code{Mesh} module (256 \code{Tile}s, each one PE and its \code{MacUnit}) for both the stock and the ternary version with the same script and constraints as the kernels below, excluding the scratchpad, accumulator SRAM and controller.
+The Gemmini baseline shows that the platform's multipliers only ever multiply by $-1$, $0$ or $+1$ in this workload, and SC cannot replace a systolic PE directly because an exact SC result takes 32 cycles while a PE accepts a new operand every cycle. We therefore also take the multiplier-free idea back into Gemmini. In every PE, Gemmini's \code{MacUnit} computes $d = c + a \cdot b$, where $a$ comes from the input matrix $A$ in both dataflows and $b$ is the weight. We replace the product with a select that passes $0$, $+b$ or $-b$ depending on $a$, keeping the 8-bit inputs and the 20-bit output, so the rest of the mesh, the dataflow and the software are unchanged. The change is one line of Chisel, kept as a patch in our repository. The modified PE is exact only for ternary $a$, so this is a workload-specific variant of Gemmini. We rerun the same Verilator test, and we synthesize the generated \code{Mesh} module (256 \code{Tile}s, each one PE and its \code{MacUnit}) for both the stock and the ternary version with the same script and constraints as the kernels below, excluding the scratchpad, accumulator SRAM and controller.
 
 \subsection{Verification and Accuracy Metrics}
 
@@ -190,12 +190,12 @@ Outputs matching $C_{\text{ref}}$ & 1,000 & 1,000 \\
 \end{tabular}
 \end{table}
 
-In the kernel testbench, 125 patches take 4,250 cycles for the SC kernel at $L = 32$ (34 per patch) and 375 for the ternary kernel (3 per patch), both including input loading and handshaking. These kernel counts exclude data movement and are not directly comparable with Gemmini's system-level counts.
+In the kernel testbench, 125 patches take 4,250 cycles for the SC kernel at $L = 32$ (34 per patch: 32 compute cycles, one start cycle and one handshake cycle) and 375 for the ternary kernel (3 per patch: one compute cycle plus the same two). These kernel counts exclude data movement and are not directly comparable with Gemmini's system-level counts.
 
 \subsection{Numerical Accuracy of the SC Kernel}
 \label{sec:acc}
 
-Figure~\ref{fig:nrmse} shows NRMSE on the Birds test set against stream length. The error is exactly zero once $L$ reaches the LFSR period $2^N$: at $L \ge 32$ for $N = 5$, $L \ge 64$ for $N = 6$ and $L = 128$ for $N = 7$. Below the period, the mean NRMSE is 27\,\% for $N = 5$ at $L = 16$ and grows with $N$, up to 56\,\% for $N = 7$ at $L = 16$; individual seeds range from 12\,\% to 140\,\%. No truncated setting meets the 10\,\% target from our proposal. A wider LFSR does not help at a fixed $L$, because a stream that covers a smaller fraction of the period is more strongly biased by where it starts. The synthetic test set shows the same pattern. The useful SC design is therefore the exact one, a 5-bit LFSR with $L = 32$, at 33 cycles per result.
+Figure~\ref{fig:nrmse} shows NRMSE on the Birds test set against stream length. The error is exactly zero once $L$ reaches the LFSR period $2^N$: at $L \ge 32$ for $N = 5$, $L \ge 64$ for $N = 6$ and $L = 128$ for $N = 7$. Below the period, the mean NRMSE is 27\,\% for $N = 5$ at $L = 16$ and grows with $N$, up to 56\,\% for $N = 7$ at $L = 16$; individual seeds range from 12\,\% to 140\,\%. No truncated setting meets the 10\,\% target from our proposal. A wider LFSR does not help at a fixed $L$, because a stream that covers a smaller fraction of the period is more strongly biased by where it starts. The synthetic test set shows the same pattern. The useful SC design is therefore the exact one, a 5-bit LFSR with $L = 32$, at 32 cycles per result.
 
 \begin{figure}[t]
 \centering
@@ -245,7 +245,7 @@ Figure~\ref{fig:maps} shows two time points. When a bird produces a strong, comp
 \subsection{Hardware Cost}
 \label{sec:cost}
 
-Table~\ref{tab:synth} lists the synthesis results; both designs meet timing at both clock periods. Per cycle, SC delivers the savings it is known for: 0.48$\times$ the area and 0.37--0.39$\times$ the total power of the ternary kernel. Per result the picture reverses. The SC kernel needs 33 cycles per patch and the ternary kernel one, so SC spends 289--292\,pJ per patch against 22--24\,pJ, 12--13$\times$ more energy, and about 16$\times$ more area--time (Fig.~\ref{fig:ratio}). The ratios hardly change between the two clock periods.
+Table~\ref{tab:synth} lists the synthesis results; both designs meet timing at both clock periods. Per cycle, SC delivers the savings it is known for: 0.48$\times$ the area and 0.37--0.39$\times$ the total power of the ternary kernel. Per result the picture reverses. The SC kernel needs 32 compute cycles per patch and the ternary kernel one, so SC spends 280--283\,pJ per patch against 22--24\,pJ, 11.8--12.6$\times$ more energy, and about 15$\times$ more area--time (Fig.~\ref{fig:ratio}). The ratios hardly change between the two clock periods.
 
 \begin{table*}[t]
 \centering
@@ -257,9 +257,9 @@ Table~\ref{tab:synth} lists the synthesis results; both designs meet timing at b
 Design & Clock & Area & Slack & Dynamic & Leakage & Total & Time/patch & Energy/patch \\
  & & ($\mu$m$^2$) & (ns) & (mW) & (mW) & (mW) & (ns) & (pJ) \\
 \midrule
-SC, $N{=}5$, $L{=}32$ & 1.0\,ns & 8,551 & 0.000 & 7.08 & 1.68 & 8.76 & 33 & 289 \\
+SC, $N{=}5$, $L{=}32$ & 1.0\,ns & 8,551 & 0.000 & 7.08 & 1.68 & 8.76 & 32 & 280 \\
 Ternary & 1.0\,ns & 17,920 & 0.000 & 19.81 & 2.42 & 22.23 & 1 & 22 \\
-SC, $N{=}5$, $L{=}32$ & 2.0\,ns & 8,694 & 0.603 & 3.06 & 1.36 & 4.42 & 66 & 292 \\
+SC, $N{=}5$, $L{=}32$ & 2.0\,ns & 8,694 & 0.603 & 3.06 & 1.36 & 4.42 & 64 & 283 \\
 Ternary & 2.0\,ns & 17,928 & 0.814 & 9.66 & 2.29 & 11.95 & 2 & 24 \\
 \bottomrule
 \end{tabular}
@@ -272,7 +272,7 @@ Ternary & 2.0\,ns & 17,928 & 0.814 & 9.66 & 2.29 & 11.95 & 2 & 24 \\
 \label{fig:ratio}
 \end{figure}
 
-\textbf{The conclusion does not depend on the power model.} Dynamic power uses default switching activity, which could misestimate either design. Leakage does not depend on activity: SC's leakage alone over 33\,ns is $1.68\,\text{mW} \times 33\,\text{ns} = 55$\,pJ per patch at 1.0\,ns and 90\,pJ at 2.0\,ns, already more than the ternary kernel's total energy of 22--24\,pJ.
+\textbf{The conclusion does not depend on the power model.} Dynamic power uses default switching activity, which could misestimate either design. Leakage does not depend on activity: SC's leakage alone over 32\,ns is $1.68\,\text{mW} \times 32\,\text{ns} = 54$\,pJ per patch at 1.0\,ns and 87\,pJ at 2.0\,ns, already more than the ternary kernel's total energy of 22--24\,pJ.
 
 \textbf{Where SC's area goes.} The critical path of the SC kernel runs from the shared LFSR through the comparators and popcount into an accumulator; that of the ternary kernel runs through the 243-input adder tree. The LFSR drives all 1,944 comparators, so the tool inserts a buffer tree. Comparators, popcounts, accumulators and buffers are all real hardware that the one-gate view of SC multiplication omits.
 
@@ -301,7 +301,7 @@ Energy/patch (pJ) & 4,746 & 3,914 & 4,841 & 4,105 & 0.82--0.85 \\
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:energy} places all four designs on one scale. Even with the ternary PE, the mesh spends about 3,900\,pJ per patch, against 289\,pJ for the SC kernel and 22\,pJ for the ternary kernel. Gemmini needs 44 cycles per patch while keeping most of its PEs idle (17\,\% utilization), and idle PEs still leak: leakage alone is 727--811\,pJ per patch at 1.0\,ns, more than either kernel's total. Since the mesh excludes Gemmini's SRAMs and controller, its real cost is higher still; default switching activity overstates the dynamic power of idle PEs, but the leakage term alone supports the comparison.
+Figure~\ref{fig:energy} places all four designs on one scale. Even with the ternary PE, the mesh spends about 3,900\,pJ per patch, against 280\,pJ for the SC kernel and 22\,pJ for the ternary kernel. Gemmini needs 44 cycles per patch while keeping most of its PEs idle (17\,\% utilization), and idle PEs still leak: leakage alone is 727--811\,pJ per patch at 1.0\,ns, more than either kernel's total. Since the mesh excludes Gemmini's SRAMs and controller, its real cost is higher still; default switching activity overstates the dynamic power of idle PEs, but the leakage term alone supports the comparison.
 
 \begin{figure}[t]
 \centering
@@ -313,7 +313,7 @@ Figure~\ref{fig:energy} places all four designs on one scale. Even with the tern
 % =====================================================================
 \section{Discussion}
 
-\textbf{Why SC loses here.} SC's central advantage is that a multiplication costs one gate. With ternary inputs, the fixed-point design has no multipliers either, so SC has little left to save, while it still pays for comparators, counters and $L + 1$ cycles per result. Shortening the stream would recover speed but, as Sec.~\ref{sec:acc} shows, the error grows quickly and the motion peak moves in 15--43\,\% of frames, depending on the setting. There is no middle setting that is both accurate and cheaper.
+\textbf{Why SC loses here.} SC's central advantage is that a multiplication costs one gate. With ternary inputs, the fixed-point design has no multipliers either, so SC has little left to save, while it still pays for comparators, counters and $L$ cycles per result. Shortening the stream would recover speed but, as Sec.~\ref{sec:acc} shows, the error grows quickly and the motion peak moves in 15--43\,\% of frames, depending on the setting. There is no middle setting that is both accurate and cheaper.
 
 \textbf{Implications for SCIMITAR.} Our results suggest that SCIMITAR's efficiency comes mostly from its other techniques. Compute-in-memory removes weight movement, zero skipping exploits the 86\,\% of inputs that are zero, and early termination shortens streams where it is safe. These techniques could also be applied to a fixed-point design, and a matched comparison would need them on both sides.
 
@@ -324,7 +324,7 @@ Figure~\ref{fig:energy} places all four designs on one scale. Even with the tern
 % =====================================================================
 \section{Conclusion}
 
-On event-camera Gabor convolution, which should be SC's best case because inputs are ternary and weights are low precision, SC arithmetic on its own does not save energy against a fair fixed-point design. The exact SC kernel halves area and power per cycle but needs 33 cycles per result, so each result costs 12--13$\times$ more energy, and its leakage alone exceeds the fixed-point kernel's total energy. Truncated streams are faster but inaccurate: they miss the 10\,\% NRMSE target in every setting we tried and move the motion peak in 15--43\,\% of frames. On the platform, a ternary PE keeps Gemmini's results and cycle counts identical and saves 10\,\% of mesh area and 15--18\,\% of power, a real but diluted saving. Beyond the result, the project provides a verified Gemmini baseline and ternary-PE variant, bit-exact SC and fixed-point RTL with a shared testbench, a response-map evaluation on the raw Birds data, and scripts that reproduce every number in this report.
+On event-camera Gabor convolution, which should be SC's best case because inputs are ternary and weights are low precision, SC arithmetic on its own does not save energy against a fair fixed-point design. The exact SC kernel halves area and power per cycle but needs 32 cycles per result, so each result costs about 12$\times$ more energy, and its leakage alone exceeds the fixed-point kernel's total energy. Truncated streams are faster but inaccurate: they miss the 10\,\% NRMSE target in every setting we tried and move the motion peak in 15--43\,\% of frames. On the platform, a ternary PE keeps Gemmini's results and cycle counts identical and saves 10\,\% of mesh area and 15--18\,\% of power, a real but diluted saving. Beyond the result, the project provides a verified Gemmini baseline and ternary-PE variant, bit-exact SC and fixed-point RTL with a shared testbench, a response-map evaluation on the raw Birds data, and scripts that reproduce every number in this report.
 
 \section{Future Work}
 
