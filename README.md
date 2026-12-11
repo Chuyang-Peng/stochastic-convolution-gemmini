@@ -1,17 +1,19 @@
 # Evaluating Stochastic Convolution for Event-Based Vision Using Gemmini
 
-**ECE 6380 AI Hardware, Fall 2026 · Group 8**
-**Team:** Chuyang Peng, Chengzhang Luo, Zhirui (Bill) Zhou
+**ECE 6380 AI Hardware, Fall 2026**
+**Team name:** Group 8
+**Members:** Chuyang Peng, Chengzhang Luo, Zhirui (Bill) Zhou
 **Platform:** Gemmini (open-source accelerator track)
 
 | Deliverable | Where |
 |---|---|
 | Final report (IEEE format, PDF) | [`report/Group8_Final_Report.pdf`](report/Group8_Final_Report.pdf), LaTeX source in [`report/latex/`](report/latex/) |
 | Short slides (6–7 min) | [`presentations/Group8_Final_Short.pptx`](presentations/Group8_Final_Short.pptx) |
-| Long narrated slides (20–25 min) | [`presentations/Group8_Final_Long.pptx`](presentations/Group8_Final_Long.pptx) |
-| Long narrated video | [Google Vids recording](https://docs.google.com/videos/d/1F3KQOp3Jlv_tE7lzu-Aay2nCRnM_AkbE-gqWkLkacLI/play) |
+| Long slides with narration (20–25 min, self-running) | [`presentations/Group8_Final_Long_native.pptx`](presentations/Group8_Final_Long_native.pptx) (narration recorded on every slide; editable version without audio: [`Group8_Final_Long.pptx`](presentations/Group8_Final_Long.pptx)) |
+| Long presentation as a video | [Google Vids recording](https://docs.google.com/videos/d/1F3KQOp3Jlv_tE7lzu-Aay2nCRnM_AkbE-gqWkLkacLI/play) |
+| Demo video: our workload running on Gemmini | [Google Drive](https://drive.google.com/file/d/1WrnNjQ5mN3n_ZDkI0Tqgnkams5IdelsZ/view?usp=sharing) |
 | Proposal | [`docs/AI_hardware_Group8.md`](docs/AI_hardware_Group8.md) |
-| How to reproduce every result | [HowTo](#howto-reproduce-the-results) below |
+| How to run the software on the hardware platform | [HowTo](#howto-run-the-software-on-the-hardware-platform) below |
 
 This README is our final report in web form. The PDF report has the same content with more detail.
 
@@ -22,6 +24,15 @@ This README is our final report in web form. The PDF report has the same content
 Stochastic computing (SC) replaces a multiplier with a single gate acting on random bit streams. SCIMITAR (TCAD 2024) uses SC for event-camera tracking, together with compute-in-memory, zero skipping and early termination. These techniques are evaluated together, so it is not clear how much of the saving comes from SC itself.
 
 We isolate SC on SCIMITAR's own workload: spatiotemporal Gabor filters on 125 patches of the public Birds event recording, 1,000 dot products with ternary inputs and 6-bit weights. We ran the workload on Gemmini as a standard fixed-point reference, then built two RTL kernels with the same interface: an SC kernel and a multiplier-free ternary fixed-point kernel. Finally, we put the multiplier-free idea back into Gemmini as a ternary PE.
+
+**Motivation.** Event cameras are attractive for fast, low-power tracking, and SC is often presented as a way to make the required convolutions cheap. If SC really saves hardware, it should show up most clearly on exactly this kind of workload: sparse ternary inputs and low-precision weights. But published SC systems combine SC with other savings, so a designer cannot tell which technique to adopt. We wanted a clean, measured answer.
+
+**What is new in our work:**
+- **An ablation of SC alone** on SCIMITAR's own workload and real Birds data, with compute-in-memory, zero skipping and early termination left out of both sides.
+- **A fair fixed-point baseline.** Instead of comparing SC with general multipliers, we built a multiplier-free ternary kernel with the same ports, parallelism, weight storage and synthesis constraints.
+- **Hardware-faithful accuracy.** A bit-exact Python model of the SC RTL, verified against the RTL on every output, lets us measure accuracy that equals what the hardware produces, both numerically and as a tracking metric (motion-peak location and direction).
+- **Full-cost synthesis.** Both kernels synthesized in GF 12LP+, including SC's random-number generator, its 1,944 comparators, buffer tree and counters, with an energy argument that holds without any switching-activity assumption.
+- **Back to the platform.** A one-line Chisel change turns Gemmini's PE into a ternary PE, verified on Verilator and synthesized next to the stock mesh.
 
 **Research question:** on the same workload, does SC alone reduce area, power or energy compared with a fair fixed-point design, and how much accuracy does it lose?
 
@@ -181,14 +192,23 @@ Gemmini's mesh needs 44 cycles per patch (5,520 / 125) while most of its PEs sit
 
 ---
 
-## 6. Discussion and limitations
+## 6. Challenges
+
+- **Running Gemmini on a shared cluster.** Chipyard, Gemmini and their RISC-V toolchain take hours to build, so we scripted the build as a Slurm job on Rivanna. It skips the FireSim and FireMarshal steps we do not need, resumes after a failure, and gives sbt a writable runtime directory, which compute nodes do not provide by default.
+- **Getting cycle counts we can trust.** Spike is fast but its cycle numbers are not meaningful, so every run checks correctness on Spike and measures cycles on a Verilator build of the full SoC.
+- **SC does not fit into a systolic PE.** A PE takes a new input every cycle, while an exact SC result needs 32. This led us to compare standalone kernels first and to bring only the multiplier-free idea back into Gemmini.
+- **Making SC exact and testable.** A standard LFSR never produces the all-zero state, so its period is 2^N − 1 and no stream length is exact. We inserted the zero state so the period is exactly 2^N, and wrote a cycle-by-cycle Python model so the RTL could be checked bit for bit in every setting.
+- **A fair comparison.** Same interface, same weights, same parallelism and identical synthesis constraints for both kernels, on a licensed 12 nm library at the slow corner. The Design Compiler reports are committed with PDK paths removed.
+- **Real data.** The Birds recording has 16.8 million events. Our test-set builder re-cuts every patch from the raw events and checks it against the stored test set, and the response-map evaluation stops if any self-check fails.
+
+## 7. Discussion and limitations
 
 - **Why SC loses here.** SC's advantage is that a multiply costs one gate. With ternary inputs, a fixed-point design needs no multipliers either, so SC has little left to save, while it still pays for stream generators, counters and 32 times more cycles. Shorter streams are faster but move the motion peak.
 - **Implication for SCIMITAR.** Its efficiency most likely comes from compute-in-memory, zero skipping and early termination, not from SC arithmetic itself.
 - **Inside Gemmini.** Removing the multipliers saves only 10% of the mesh area, because the rest of each PE stays. Looking only at the arithmetic overestimates the saving, for SC and for the ternary PE alike.
 - **Limitations.** Results are post-synthesis; dynamic power uses default switching activity (the leakage argument does not depend on it); we tested one workload with 9 × 9 × 3 filters; for Gemmini we synthesized only the mesh.
 
-## 7. Conclusion and future work
+## 8. Conclusion and future work
 
 Even in its best case, SC alone does not reduce energy: it halves the area but uses about 12× the energy per result, and shorter streams lose the motion peak. A ternary PE gives Gemmini a small, exact saving.
 
@@ -196,9 +216,9 @@ Future work: add zero skipping and early termination to both kernels for a match
 
 ---
 
-## HowTo: reproduce the results
+## HowTo: run the software on the hardware platform
 
-Every experiment below was run on UVA's **Rivanna** cluster (Slurm account `hplp`). The kernel checks and figures also run on any Linux machine with Python and Icarus Verilog. All commands run from the repository root.
+Our hardware platform is **Gemmini**, run in cycle-accurate simulation (Spike + Verilator) through Chipyard on UVA's **Rivanna** cluster (Slurm account `hplp`). Steps 2 and 3 run our workload on Gemmini, with the stock PE and with our ternary PE; this is what the demo video shows. Steps 4–7 reproduce the kernel, accuracy and synthesis results; the kernel checks and figures also run on any Linux machine with Python and Icarus Verilog. All commands run from the repository root.
 
 ### 0. Get the code and a Python environment
 
